@@ -374,3 +374,11 @@ transition: 0.3s;
 .dropdown:hover .dropdown-content {
 display: block;
 }
+
+.newuser {
+    color: #C8102E;
+}
+
+.newuser:hover {
+    color: #AB3D4F;
+}
