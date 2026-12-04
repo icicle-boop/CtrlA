@@ -71,7 +71,7 @@ align-items: center;
 
 .header-items {
 display: grid;
-grid-template-columns: auto auto auto;
+grid-template-columns: auto auto auto auto;
 gap: 20px;
 font-weight: 600;
 margin-right: 15px;
@@ -94,6 +94,80 @@ color: var(--red);
 border-bottom: 3px solid var(--red);
 transition: 0.3s;
 }
+
+/* for sign up button*/
+.signup-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  width: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-btn path {
+  fill: #FBFBFE !important;
+  transition: 0.3s;
+}
+
+.signup-btn:hover path {
+  fill: #C8102E !important;
+}
+/*end for button*/
+
+/*for sign up popup*/
+#signin-modal,
+#signin-modal .modal-dialog,
+#signin-modal .modal-content,
+#signin-modal .form-floating { 
+    padding: 0; 
+}
+#signin-modal .modal-content { 
+    background: #fff; color: #384556; 
+}
+:where(#signin-modal .modal-content *) { 
+    color: inherit; 
+}
+
+.m-btn { 
+    background-color: #99927F; 
+    border-color: #99927F; 
+    color: #FBFBFE; 
+}
+
+.m-btn:hover { 
+    background-color: #FBFBFE; 
+    border-color: #99927F; 
+    color: #99927F; 
+}
+
+.m-btn2 { 
+    background-color: #FBFBFE; 
+    border-color: #384556; 
+    color: #384556; 
+}
+
+.m-btn2:hover { 
+    background-color: #384556; 
+    border-color: #384556; 
+    color: #FBFBFE; 
+}
+
+.m-btn2 svg path { 
+    fill: #384556; 
+}
+
+.m-btn2:hover svg path { 
+    fill: #FBFBFE; 
+}
+
+.m-text { 
+    color: #99927F; 
+}
+/*end for sign up popup*/
 
 .logo {
 display: flex;
