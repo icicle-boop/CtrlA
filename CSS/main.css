@@ -167,6 +167,12 @@ transition: 0.3s;
     color: #1C1C1C; 
 }
 
+.m-btn2:active { 
+    background-color: #FBFBFE; 
+    border-color: #1C1C1C; 
+    color: #1C1C1C; 
+}
+
 .m-btn2 svg path { 
     fill: #384556; 
 }
