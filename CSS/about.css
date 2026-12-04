@@ -1,0 +1,236 @@
+      /* Pseudo-class */
+      :root {
+        --black: #1C1C1C;
+        --red: #C8102E;
+      }
+
+      /* Universal */
+      * {
+        color: white;
+        font-family: 'Inter', sans-serif;
+      }
+
+      /* Elements */
+      body {
+        background-image: url('../Images/Background.jpg');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        margin: 0;
+        padding-top: 90px;
+      }
+
+      div {
+        padding: 30px;
+      }
+
+      img {
+        -webkit-user-drag: none;
+      }
+
+      h1 {
+        font-size: 2.5em;
+        font-family: Iowan Old Style, Baskerville, serif;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        margin-bottom: -5px;
+      }
+
+      h2 {
+        font-size: 2em;
+        text-transform: uppercase;
+        font-family: Iowan Old Style, Baskerville, serif;
+        margin: 5px;
+        color: var(--red);
+        text-align: center;
+        letter-spacing: -0.05em;
+      }
+
+      h3 {
+        font-size: 1.75em;
+        font-family: Iowan Old Style, Baskerville, serif;
+        color: lightgray;
+        letter-spacing: -0.05em;
+      }
+
+      h4 {
+       font-size: 1.5em;
+      }
+
+      span {
+       font: inherit;
+      }
+
+      button {
+        background-color: lightgray;
+        color: var(--black);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 5px 8px;
+      }
+
+      .serif {
+        font-family: Iowan Old Style, Baskerville, serif;
+        font-size: 1.1em;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--black);
+        border-top: 5px solid var(--red);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3em;
+        padding: 0;
+      }
+
+      .social img {
+        height: 30px;
+        margin: 5px 3px;
+      }
+
+      .social img:hover {
+        transform: scale(1.2);
+      }
+
+      .title {
+        color: var(--red);
+        font-family: 'Baskerville';
+        font-size: 50px;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: -0.05em;
+        padding: 50px;
+        margin-top: 80px;
+      }
+
+      .content {
+        color: white;
+        font-size: 20px;
+        text-align: justify;
+        line-height: 30px;
+        margin-left: 300px;
+        margin-right: 300px;
+      }
+
+      .label1 {
+        color: var(--black);
+        font-family: 'Baskerville';
+        font-size: 25px;
+        text-align: center;
+        padding: 5px;
+        letter-spacing: -0.05em;
+      }
+
+      .label2 {
+        color: var(--red);
+        font-family: 'Baskerville';
+        font-size: 25px;
+        text-align: center;
+        padding: 5px;
+        letter-spacing: -0.05em;
+      }
+
+      .label3 {
+        color: white;
+        font-family: 'Baskerville';
+        font-size: 25px;
+        text-align: center;
+        padding: 5px;
+        letter-spacing: -0.05em;
+      }
+
+      .gradient {
+        background: -webkit-linear-gradient(var(--red), white, var(--red));
+        background-clip: padding-box;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .references {
+        color: var(--black);
+        background-color: white;
+        background-image: url('../Images/cardbg.png');
+        background-size: contain;
+        background-position: right;
+        background-repeat: no-repeat;
+        padding: 1em 6em 1em 6em;
+      }
+
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: var(--black);
+        min-width: 180px;
+        border-radius: 8px;
+        z-index: 1;
+        top: 100%;
+        left: 0;
+        text-align: left;
+      }
+
+      .dropdown-content a {
+        color: white;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: 16px;
+      }
+
+      .dropdown-content a:hover {
+        background-color: var(--red);
+        color: white;
+        transition: 0.3s;
+      }
+
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      
+      .bullet {
+        list-style: none;
+        padding: 0;
+        border-style: solid none;
+        border-width: 2px;
+        border-color: var(--black);
+        width: 40%;
+        margin: 10px auto;
+      }
+      
+      .bullet li {
+        color: var(--black);
+        position: relative;
+        padding-left: 35px;
+        margin: 8px 0;
+        text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white, 1px 1px 0 white;
+      }
+      
+      .bullet li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -3px;
+        width: 24px;
+        height: 24px;
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+      
+      .bullet li:nth-child(4n + 1)::before {
+        background-image: url('../Icons/heartsuit.svg');
+      }
+      .bullet li:nth-child(4n + 2)::before {
+        background-image: url('../Icons/clubsuit.svg');
+      }
+      .bullet li:nth-child(4n + 3)::before {
+        background-image: url('../Icons/diamondsuit.svg');
+      }
+      .bullet li:nth-child(4n + 4)::before {
+        background-image: url('../Icons/spadesuit.svg');
+      }

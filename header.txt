@@ -1,0 +1,23 @@
+<div class="header">
+    <a href="MP1-main.html" style="text-decoration:none">
+    <div class="logo">
+        <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
+        <h1>Ctrl A</h1>
+    </div>
+    </a>
+    <div class="header-items">
+    <a href="MP1-main.html">Home</a>
+    <div class="dropdown">
+        <a href="#collection">Collection ▾</a>
+        <div class="dropdown-content">
+        <a href="MP1-60ace.html" target="_blank">60% Ace</a>
+        <a href="MP1-65jack.html" target="_blank">65% Jack</a>
+        <a href="MP1-75knave.html" target="_blank">75% Knave</a>
+        <a href="MP1-80joker.html" target="_blank">80% Joker</a>
+        <a href="MP1-96queen.html" target="_blank">96% Queen</a>
+        <a href="MP1-100king.html" target="_blank">100% King</a>
+        </div>
+    </div>
+    <a href="MP1-about.html">About Us</a>
+    </div>
+</div>

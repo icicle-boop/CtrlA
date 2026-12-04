@@ -1,0 +1,291 @@
+/* Pseudo-class */
+:root {
+    --black: #1C1C1C;
+    --red: #C8102E;
+}
+
+* {
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-image: url('../Images/Background.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    margin: 0;
+}
+
+h1 {
+font-size: 2.5em;
+font-family: Iowan Old Style, Baskerville, serif;
+line-height: 1;
+letter-spacing: -0.05em;
+margin-bottom: -5px;
+}
+
+h2 {
+font-size: 2em;
+text-transform: uppercase;
+font-family: Iowan Old Style, Baskerville, serif;
+margin: 5px;
+color: var(--red);
+text-align: center;
+letter-spacing: -0.05em;
+}
+
+div {
+padding: 30px;
+}
+
+img {
+-webkit-user-drag: none;
+}
+
+span {
+font: inherit;
+}
+
+.serif {
+font-family: Iowan Old Style, Baskerville, serif;
+font-size: 1.1em;
+}
+
+.logo {
+padding: 15px;
+}
+
+.header {
+display: grid;
+background-color: transparent;
+padding: 0;
+grid-template-columns: 50% 50%;
+position: fixed;
+top: 0;
+width: 100%;
+z-index: 1000;
+padding: 10px 0;
+align-items: center;
+}
+
+.header-items {
+display: grid;
+grid-template-columns: auto auto auto;
+gap: 20px;
+font-weight: 600;
+margin-right: 15px;
+font-size: 18px;
+color: white;
+align-items: center;
+justify-content: right;
+padding: 0;
+text-align: center;
+}
+
+.header-items a {
+text-decoration: none;
+color: white;
+width: 120px;
+}
+
+.header-items a:hover {
+color: var(--red);
+border-bottom: 3px solid var(--red);
+transition: 0.3s;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 10px;
+padding-left: 20px;
+}
+
+.logo img {
+height: 30px;
+vertical-align: middle;
+}
+
+.logo h1 {
+font-size: 30px;
+margin: 0;
+line-height: 1;
+}
+
+.collection {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 15px;
+padding: 0;
+}
+
+.collection img {
+width: 15%;
+min-width: 150px;
+border-radius: 3%;
+}
+
+.footer {
+background-color: var(--black);
+border-top: 5px solid var(--red);
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 3em;
+padding: 0;
+}
+
+.social img {
+height: 30px;
+margin: 5px 3px;
+}
+
+.social img:hover {
+transform: scale(1.2);
+}
+
+.gradient {
+background: -webkit-linear-gradient(var(--red), white, var(--red));
+background-clip: padding-box;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.collection {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 15px;
+padding: 0;
+margin: 5%;
+}
+
+.collection img {
+width: 15%;
+min-width: 150px;
+border-radius: 3%;
+}
+
+.row1,
+.row2 {
+background-color: rgb(232, 228, 228);
+color: var(--black);
+font-family: 'Baskerville';
+height: 600px;
+width: 350px;
+margin: 0 auto;
+}
+
+.over {
+position: relative;
+width: 100%;
+height: 100vh;
+overflow: hidden;
+padding: 0;
+/* Removes the unwanted div padding */
+}
+
+.over-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.over-text {
+position: absolute;
+top: 50%;
+left: 15%;
+transform: translate(-50%, -50%);
+text-align: left;
+color: white;
+font-family: 'Iowan Old Style', Baskerville, serif;
+font-size: 1.5em;
+line-height: 1.4;
+}
+
+.flip-card {
+width: 20%;
+aspect-ratio: 2 / 3;
+background-color: transparent;
+margin: 25px;
+perspective: 1000px;
+display: inline-block;
+vertical-align: top;
+margin: 0;
+}
+
+.flip-card-inner {
+position: relative;
+width: 100%;
+height: 100%;
+text-align: center;
+transition: transform 0.8s ease;
+transform-style: preserve-3d;
+transform-origin: center center;
+border-radius: 10px;
+}
+
+.flip-card:hover .flip-card-inner {
+transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+position: absolute;
+width: 100%;
+height: 100%;
+border-radius: 10px;
+-webkit-backface-visibility: hidden;
+backface-visibility: hidden;
+overflow: hidden;
+}
+
+.flip-card-front img,
+.flip-card-back img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+-webkit-user-drag: none;
+user-select: none;
+}
+
+.flip-card-back {
+transform: rotateY(180deg);
+}
+
+.dropdown {
+position: relative;
+display: inline-block;
+}
+
+.dropdown-content {
+display: none;
+position: absolute;
+background-color: var(--black);
+min-width: 180px;
+border-radius: 8px;
+z-index: 1;
+top: 100%;
+left: 0;
+text-align: left;
+}
+
+.dropdown-content a {
+color: white;
+padding: 8px 16px;
+text-decoration: none;
+display: block;
+font-size: 16px;
+}
+
+.dropdown-content a:hover {
+background-color: var(--red);
+color: white;
+transition: 0.3s;
+}
+
+.dropdown:hover .dropdown-content {
+display: block;
+}
