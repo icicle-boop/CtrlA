@@ -126,34 +126,35 @@ transition: 0.3s;
     padding: 0; 
 }
 #signin-modal .modal-content { 
-    background: #fff; color: #384556; 
+    background: #fff; 
+    color: #384556; 
 }
 :where(#signin-modal .modal-content *) { 
     color: inherit; 
 }
 
 .m-btn { 
-    background-color: #99927F; 
-    border-color: #99927F; 
+    background-color: #C8102E ; 
+    border-color: #C8102E ; 
     color: #FBFBFE; 
 }
 
 .m-btn:hover { 
     background-color: #FBFBFE; 
-    border-color: #99927F; 
-    color: #99927F; 
+    border-color: #1C1C1C; 
+    color: #1C1C1C; 
 }
 
 .m-btn2 { 
     background-color: #FBFBFE; 
-    border-color: #384556; 
-    color: #384556; 
+    border-color: #C8102E; 
+    color: #C8102E; 
 }
 
 .m-btn2:hover { 
-    background-color: #384556; 
-    border-color: #384556; 
-    color: #FBFBFE; 
+    background-color: #FBFBFE; 
+    border-color: #1C1C1C; 
+    color: #1C1C1C; 
 }
 
 .m-btn2 svg path { 
@@ -165,7 +166,7 @@ transition: 0.3s;
 }
 
 .m-text { 
-    color: #99927F; 
+    color: #C8102E; 
 }
 /*end for sign up popup*/
 
