@@ -9,8 +9,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f2ede5;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f2ede5 url("../Images/Keyboard.jpg") center / cover no-repeat fixed;  
+  font-family: 'Inter', sans-serif;
 }
 
 .demo-grid {
@@ -25,15 +25,14 @@ body {
   max-width: 440px;
 }
 
-.lbl { display: none; } /* hides the "Floating labels" caption */
+.lbl { display: none; } 
 
 /* From Bootstrap: https://uicookies.com/snippets/split-screen-registration-forms/?fw=bootstrap */
-/* Simple sign-up cards. Native inputs with visible labels; the eye button only appears once the script runs. */
 .su{--su-accent:#9a3412;--su-accent-dark:#7c2d12;--su-ring:rgba(154,52,18,.22);--su-ink:#1c1917;--su-muted:#57534e;
   --su-line:#8a817a;--su-bg:#fff;--su-error:#b91c1c;--su-ok-bg:#f0fdf4;--su-ok:#166534;
   background:var(--su-bg);color:var(--su-ink);border-radius:18px;padding:34px 32px 28px;font-size:.92rem;line-height:1.45;
   box-shadow:0 1px 2px rgba(28,25,23,.06),0 14px 34px -14px rgba(28,25,23,.22)}
-.su--green{--su-accent:#166534;--su-accent-dark:#14532d;--su-ring:rgba(22,101,52,.22)}
+.su--red{--su-accent:#C8102E;--su-accent-dark:#A00D25;--su-ring:rgba(200,16,46,.22)}
 .su-brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:22px}
 .su-mark{width:32px;height:32px;border-radius:9px;background:var(--su-accent);color:#fff;display:grid;place-items:center}
 .su-title{font-family:Georgia,"Times New Roman",serif;font-size:1.62rem;font-weight:400;line-height:1.15;letter-spacing:-.01em}
@@ -93,3 +92,32 @@ body {
 @media (prefers-reduced-motion:reduce){.su-input,.su-pw,.su-check input,.su-btn{transition:none}}
 .demo-grid { display: grid; place-items: center; padding: 2rem; }
 .lbl { display: none; }
+
+.su,
+.su *,
+.su *::before,
+.su *::after {
+  box-sizing: border-box;
+}
+
+.su {
+  --su-gap: 16px;
+  padding: 32px;
+}
+
+.su-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--su-gap);
+  align-items: start;     
+  margin: 0;
+}
+
+.su-field {
+  margin: 0 0 var(--su-gap);
+}
+
+@media (max-width: 420px) {
+  .su { padding: 24px 20px; }
+  .su-row { grid-template-columns: 1fr; }
+}

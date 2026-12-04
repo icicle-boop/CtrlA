@@ -8,51 +8,58 @@
     <link rel="stylesheet" href="CSS/signup.css">
 </head>
 <body>
-<div class="demo-grid">
-<div><span class="lbl">Floating labels</span>
-<form class="su su--green" action="#" method="post" data-signup aria-labelledby="cb-title">
-  <div class="su-brand"><span class="su-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>Cobble</div>
-  <h2 class="su-title" id="cb-title">One list for the whole house</h2>
-  <p class="su-sub">Shared grocery lists that update while you shop.</p>
-  <p class="su-note"><span class="su-req" aria-hidden="true">*</span> Required field</p>
-  <div class="su-row">
-    <div class="su-field su-fl">
-      <input class="su-input" id="cb-first" name="given-name" type="text" autocomplete="given-name" placeholder=" " required aria-describedby="cb-first-err" data-missing="Enter your first name.">
-      <label for="cb-first">First name <span class="su-req" aria-hidden="true">*</span></label>
-      <p class="su-err" id="cb-first-err"></p>
-    </div>
-    <div class="su-field su-fl">
-      <input class="su-input" id="cb-last" name="family-name" type="text" autocomplete="family-name" placeholder=" ">
-      <label for="cb-last">Last name</label>
-    </div>
-  </div>
-  <div class="su-field su-fl">
-    <input class="su-input" id="cb-email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="cb-email-err" data-missing="Enter your email address." data-bad="Enter an email address like sam@example.com.">
-    <label for="cb-email">Email <span class="su-req" aria-hidden="true">*</span></label>
-    <p class="su-err" id="cb-email-err"></p>
-  </div>
-  <div class="su-field">
-    <div class="su-pw su-fl">
-      <input class="su-input" id="cb-pw" name="password" type="password" autocomplete="new-password" minlength="8" placeholder=" " required aria-describedby="cb-pw-hint cb-pw-err" data-missing="Create a password." data-bad="Use at least 8 characters.">
-      <label for="cb-pw">Password <span class="su-req" aria-hidden="true">*</span></label>
-      <button class="su-eye" type="button" aria-controls="cb-pw" aria-pressed="false" aria-label="Show password" data-pw-toggle hidden>
-        <svg class="su-show" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <svg class="su-hide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-      </button>
-    </div>
-    <p class="su-hint" id="cb-pw-hint">At least 8 characters.</p>
-    <p class="su-err" id="cb-pw-err"></p>
-  </div>
-  <label class="su-check"><input id="cb-tips" name="tips" type="checkbox"><span>Send me a weekly meal-plan email (optional)</span></label>
-  <p class="su-terms">By creating an account you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
-  <button class="su-btn" type="submit">Create free account</button>
-  <p class="su-status" role="status" data-status></p>
-  <p class="su-foot">Already have an account? <a href="#">Log in</a></p>
-</form>
-</div>
-</div>
 
-<script src="JS/signup.js"></script>
+    <div class="demo-grid">
+        <div><span class="lbl"></span>
+            <form class="su su--red" action="#" method="post" data-signup aria-labelledby="cb-title">
+            <div class="su-brand"><span class="su-mark"><img src="Icons/person.svg" height="18px"></span>CtrlA</div>
+                <h2 class="su-title" id="cb-title">Sign Up</h2>
+                <p class="su-note"><span class="su-req" aria-hidden="true">*</span> Required field</p>
+                <div class="su-row">
+                    <div class="su-field su-fl">
+                        <input class="su-input" id="cb-first" name="given-name" type="text" autocomplete="given-name" placeholder=" " required aria-describedby="cb-first-err" data-missing="Enter your first name.">
+                        <label for="cb-first">First Name <span class="su-req" aria-hidden="true">*</span></label>
+                        <p class="su-err" id="cb-first-err"></p>
+                    </div>
+                    <div class="su-field su-fl">
+                        <input class="su-input" id="cb-last" name="family-name" type="text" autocomplete="family-name" placeholder=" " required aria-describedby="cb-last-err" data-missing="Enter your last name.">
+                        <label for="cb-last">Last Name <span class="su-req" aria-hidden="true">*</span></label>
+                        <p class="su-err" id="cb-last-err"></p>
+                    </div>
+                    </div>
+
+                    <div class="su-field su-fl">
+                    <input class="su-input" id="cb-email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="cb-email-err" data-missing="Enter your e-mail address." data-bad="Enter an e-mail address like sam@example.com.">
+                    <label for="cb-email">E-mail <span class="su-req" aria-hidden="true">*</span></label>
+                    <p class="su-err" id="cb-email-err"></p>
+                    </div>
+
+                    <div class="su-field su-fl">
+                    <input class="su-input" id="cb-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required pattern="[0-9+()\-\s]{7,}" aria-describedby="cb-phone-err" data-missing="Enter your phone number." data-bad="Enter a valid phone number.">
+                    <label for="cb-phone">Phone Number <span class="su-req" aria-hidden="true">*</span></label>
+                    <p class="su-err" id="cb-phone-err"></p>
+                    </div>
+
+                    <div class="su-field">
+                    <div class="su-pw su-fl">
+                        <input class="su-input" id="cb-pw" name="password" type="password" autocomplete="new-password" minlength="8" placeholder=" " required aria-describedby="cb-pw-hint cb-pw-err" data-missing="Create a password." data-bad="Use at least 8 characters.">
+                        <label for="cb-pw">Password <span class="su-req" aria-hidden="true">*</span></label>
+                        <button class="su-eye" type="button" aria-controls="cb-pw" aria-pressed="false" aria-label="Show password" data-pw-toggle hidden>
+                        <svg class="su-show" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="su-hide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                        </button>
+                    </div>
+                    <p class="su-hint" id="cb-pw-hint">At least 8 characters.</p>
+                    <p class="su-err" id="cb-pw-err"></p>
+                    </div>
+                <p class="su-terms">By creating an account you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+                <button class="su-btn" type="submit">Create new account</button>
+                <p class="su-status" role="status" data-status></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="JS/signup.js"></script>
 
 </body>
 </html>
