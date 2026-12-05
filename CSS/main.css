@@ -155,32 +155,6 @@ transition: 0.3s;
     color: #1C1C1C; 
 }
 
-.m-btn2 { 
-    background-color: #FBFBFE; 
-    border-color: #C8102E; 
-    color: #C8102E; 
-}
-
-.m-btn2:hover { 
-    background-color: #FBFBFE; 
-    border-color: #1C1C1C; 
-    color: #1C1C1C; 
-}
-
-.m-btn2:active { 
-    background-color: #FBFBFE; 
-    border-color: #1C1C1C; 
-    color: #1C1C1C; 
-}
-
-.m-btn2 svg path { 
-    fill: #384556; 
-}
-
-.m-btn2:hover svg path { 
-    fill: #FBFBFE; 
-}
-
 .m-text { 
     color: #C8102E; 
 }
