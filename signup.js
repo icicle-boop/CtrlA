@@ -1,6 +1,4 @@
 /*from bootsrap*/
-// Show/hide password, and inline errors on submit. No libraries. Without the script the eye button
-// stays hidden and the browser's own validation still checks the required fields.
 document.querySelectorAll('[data-pw-toggle]').forEach(function (btn) {
   var input = document.getElementById(btn.getAttribute('aria-controls'));
   btn.hidden = false;
@@ -22,11 +20,8 @@ document.querySelectorAll('form[data-signup]').forEach(function (form) {
     return !msg;
   }
   form.addEventListener('submit', function (e) {
-    e.preventDefault(); // demo only: nothing is sent
     var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (f) { return !check(f); });
     status.textContent = '';
-    if (bad.length) { bad[0].focus(); return; }
-    status.textContent = 'Account created. We sent a confirmation link to ' + form.elements.email.value + '.';
+    if (bad.length) { e.preventDefault(); bad[0].focus(); return; }
   });
-  form.addEventListener('input', function (e) { if (e.target.classList.contains('is-invalid')) check(e.target); });
 });
