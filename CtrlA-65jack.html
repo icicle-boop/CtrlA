@@ -7,19 +7,22 @@
     <title>The Jack Series • Ctrl A</title>
     <link rel="stylesheet" href="CSS/pages.css">
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
+
+    <!--Boostrap Links-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   </head>
   <body>
     <div class="header">
-    <a href="CtrlA-main.html" style="text-decoration:none">
+    <a href="index.html" style="text-decoration:none">
     <div class="logo">
         <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
         <h1>Ctrl A</h1>
     </div>
     </a>
     <div class="header-items">
-    <a href="CtrlA-main.html">Home</a>
+    <a href="index.html">Home</a>
     <div class="dropdown">
-        <a href="CtrlA-main.html#collection">Collection ▾</a>
+        <a href="index.html#collection">Collection ▾</a>
         <div class="dropdown-content">
         <a href="CtrlA-60ace.html">60% Ace</a>
         <a href="CtrlA-65jack.html">65% Jack</a>
@@ -48,6 +51,58 @@
     </button>
     </div>
     </div>
+
+    <!-- Sign-Up Modal -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="google" viewBox="0 0 16 16">
+        <path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"></path>
+      </symbol>
+      <symbol id="facebook" viewBox="0 0 16 16">
+        <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"></path>
+      </symbol>
+    </svg>
+
+    <div class="modal fade" tabindex="-1" id="signin-modal">
+      <div class="modal-dialog">
+        <div class="modal-content rounded-4 shadow">
+          <div class="modal-header p-5 pb-4 border-bottom-0">
+            <h3 class="m-text">Log-in</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body p-5 pt-0">
+            <form>
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control rounded-3" id="floatingInput" placeholder="name@example.com">
+                <label for="floatingInput">Email address</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" class="form-control rounded-3" id="floatingPassword" placeholder="Password">
+                <label for="floatingPassword">Password</label>
+              </div>
+              <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" type="submit">Log-in</button>
+              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <hr class="my-4">
+              <p>Or use a third-party</p>
+              <button class="w-100 py-2 mb-2 btn btn-outline-secondary rounded-3 m-btn2" type="button">
+                <svg class="bi me-1" width="27" height="27" viewBox="0 0 24 24" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19.76 10.77L19.67 10.42H12.23V13.58H16.68C16.4317 14.5443 15.8672 15.3974 15.0767 16.0029C14.2863 16.6084 13.3156 16.9313 12.32 16.92C11.0208 16.9093 9.77254 16.4135 8.81999 15.53C8.35174 15.0685 7.97912 14.5191 7.72344 13.9134C7.46777 13.3077 7.33407 12.6575 7.33 12C7.34511 10.6795 7.86792 9.41544 8.79 8.47002C9.7291 7.58038 10.9764 7.08932 12.27 7.10002C13.3779 7.10855 14.4446 7.52101 15.27 8.26002L17.47 6.00002C16.02 4.70638 14.1432 3.9941 12.2 4.00002C11.131 3.99367 10.0713 4.19793 9.08127 4.60115C8.09125 5.00436 7.19034 5.59863 6.43 6.35002C4.98369 7.8523 4.16827 9.85182 4.15152 11.9371C4.13478 14.0224 4.918 16.0347 6.34 17.56C7.12784 18.3449 8.06422 18.965 9.09441 19.3839C10.1246 19.8029 11.2279 20.0123 12.34 20C13.3484 20.0075 14.3479 19.8102 15.2779 19.42C16.2078 19.0298 17.0488 18.4549 17.75 17.73C19.1259 16.2171 19.8702 14.2347 19.83 12.19C19.8408 11.7156 19.8174 11.2411 19.76 10.77Z" style="fill: #C8102E;"/>
+                </svg>
+                Sign up with Google
+              </button>
+              <button class="w-100 py-2 mb-2 btn btn-outline-secondary rounded-3 m-btn2" type="button">
+                <svg class="bi me-1" width="27" height="27" viewBox="0 0 24 24" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 12.05C19.9813 10.5255 19.5273 9.03809 18.6915 7.76295C17.8557 6.48781 16.673 5.47804 15.2826 4.85257C13.8921 4.2271 12.3519 4.01198 10.8433 4.23253C9.33473 4.45309 7.92057 5.10013 6.7674 6.09748C5.61422 7.09482 4.77005 8.40092 4.3343 9.86195C3.89856 11.323 3.88938 12.8781 4.30786 14.3442C4.72634 15.8103 5.55504 17.1262 6.69637 18.1371C7.83769 19.148 9.24412 19.8117 10.75 20.05V14.38H8.75001V12.05H10.75V10.28C10.7037 9.86846 10.7483 9.45175 10.8807 9.05931C11.0131 8.66687 11.23 8.30827 11.5161 8.00882C11.8022 7.70936 12.1505 7.47635 12.5365 7.32624C12.9225 7.17612 13.3368 7.11255 13.75 7.14003C14.3498 7.14824 14.9482 7.20173 15.54 7.30003V9.30003H14.54C14.3676 9.27828 14.1924 9.29556 14.0276 9.35059C13.8627 9.40562 13.7123 9.49699 13.5875 9.61795C13.4627 9.73891 13.3667 9.88637 13.3066 10.0494C13.2464 10.2125 13.2237 10.387 13.24 10.56V12.07H15.46L15.1 14.4H13.25V20C15.1399 19.7011 16.8601 18.7347 18.0985 17.2761C19.3369 15.8175 20.0115 13.9634 20 12.05Z" style="fill: #C8102E"/>
+                </svg>
+                Sign up with Facebook
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Sign-Up Modal END -->
+     
     <div class="container1">
       <div class="imgcon">
         <img src="Images/frame-top.png" class="frame" style="top: 0">
@@ -185,5 +240,8 @@
         <a href="https://www.tiktok.com" target="_blank"><img src="Icons/tiktok.svg"></a>
       </div>
     </div>
+
+    <!--bootstrap js-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
