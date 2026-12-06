@@ -8,14 +8,16 @@ if (isset($_POST['add'])) {
         $phone    = $_POST['phone'];
         $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-        $checkEmail = "SELECT * from user_account where email = '$email";
+        $checkEmail = "SELECT * from user_account where email = '$email'";
         $result = mysqli_query($connection, $checkEmail);
         $count = mysqli_num_rows($result);
-        if ($count > 0) echo "This email is already taken.";
-        
-        mysqli_query($connection, "INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
 
-        header("Location: CtrlA-main.html");
+        if ($count > 0) echo "This email is already taken.";
+        else {
+            mysqli_query($connection, "INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
+            header("index.html");        
+        }
+
         exit;
     }
 ?>
