@@ -12,4 +12,5 @@ if (isset($_POST['add'])) {
 
         header("Location: CtrlA-main.html");
         exit;
-}
+    }
+?>
