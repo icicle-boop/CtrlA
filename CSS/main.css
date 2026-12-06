@@ -67,66 +67,67 @@ padding: 15px;
 }
 
 .header {
-display: grid;
-background-color: transparent;
-padding: 0;
-grid-template-columns: 50% 50%;
-position: fixed;
-top: 0;
-width: 100%;
-z-index: 1000;
-padding: 10px 0;
-align-items: center;
+    display: grid;
+    background-color: transparent;
+    padding: 0;
+    grid-template-columns: 50% 50%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 3px 0;
+    align-items: center;
 }
 
 .header-items {
-display: grid;
-grid-template-columns: auto auto auto auto;
-gap: 20px;
-font-weight: 600;
-margin-right: 15px;
-font-size: 18px;
-color: white;
-align-items: center;
-justify-content: right;
-padding: 0;
-text-align: center;
+    display: grid;
+    grid-template-columns: auto auto auto auto auto;
+    gap: 20px;
+    font-weight: 600;
+    margin-right: 15px;
+    font-size: 18px;
+    color: white;
+    align-items: center;
+    justify-content: right;
+    padding: 0;
+    text-align: center;
 }
 
 .header-items a {
-text-decoration: none;
-color: white;
-width: 120px;
+    text-decoration: none;
+    color: white;
+    width: 120px;
 }
 
 .header-items a:hover {
-color: var(--red);
-border-bottom: 3px solid var(--red);
-transition: 0.3s;
+    color: var(--red);
+    border-bottom: 3px solid var(--red);
+    transition: 0.3s;
 }
 
-/* for sign up button*/
-.signup-btn {
-  background: transparent;
-  border: none ;
-  box-shadow: none;
-  padding: 0;
-  width: 40px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.cart-btn, .signup-btn {
+    background: transparent;
+    border: none ;
+    box-shadow: none;
+    padding: 0;
+    width: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .signup-btn path {
-  fill: #FBFBFE;
-  transition: 0.3s;
+    transition: 0.3s;
 }
 
-.signup-btn:hover path {
-  fill: #C8102E;
+.cart-btn:hover svg {
+    stroke: var(--red);
 }
-/*end for button*/
+
+.signup-btn:hover svg {
+    fill: var(--red);
+}
 
 /*for sign up popup*/
 #signin-modal,
