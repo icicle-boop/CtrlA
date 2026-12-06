@@ -3,6 +3,7 @@
 :root {
     --black: #1C1C1C;
     --red: #C8102E;
+    --dkred: #6B0919;
 }
 
 /* Universal */
@@ -56,7 +57,7 @@ h3 {
     letter-spacing: -0.05em;
 }
 
-h4{
+h4 {
     font-size: 1.5em;
 }
 
@@ -95,7 +96,7 @@ button {
 
 .header-items {
     display: grid;
-    grid-template-columns: auto auto auto;
+    grid-template-columns: auto auto auto auto auto;
     gap: 20px;
     font-family: 'Iowan Old Style';
     font-weight: 600;
@@ -119,8 +120,17 @@ button {
     transition: 0.3s;
 }
 
-.header-items:has(a:hover) a:not(:hover):not(.dropdown-content a) {
-    color: var(--black);
+.header-items:has(> a:hover, > .dropdown:hover, > .signup-btn:hover) > a:not(:hover),
+.header-items:has(> a:hover, > .dropdown:hover, > .signup-btn:hover) > .dropdown:not(:hover) > a {
+    color: var(--dkred);
+}
+
+.header-items:has(> a:hover, > .dropdown:hover, > .signup-btn:hover) > .signup-btn:not(:hover) svg[stroke] {
+    stroke: var(--dkred);
+}
+
+.header-items:has(> a:hover, > .dropdown:hover, > .signup-btn:hover) > .signup-btn:not(:hover) svg[fill]:not([fill="none"]) {
+    fill: var(--dkred);
 }
 
 .dropdown {
@@ -173,6 +183,84 @@ button {
     font-size: 30px;
     margin: 0;
     line-height: 1;
+}
+
+.signup-btn {
+  background: transparent;
+  border: none ;
+  box-shadow: none;
+  padding: 0;
+  width: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-btn path {
+  transition: 0.3s;
+}
+
+/* Sign-up Popup */
+#signin-modal,
+#signin-modal .modal-dialog,
+#signin-modal .modal-content,
+#signin-modal .form-floating { 
+    padding: 0; 
+}
+#signin-modal .modal-content { 
+    background: #fff; 
+    color: #384556; 
+}
+:where(#signin-modal .modal-content *) { 
+    color: inherit; 
+}
+
+.m-btn { 
+    background-color: #C8102E; 
+    border-color: #C8102E; 
+    color: #FBFBFE; 
+}
+
+.m-btn:hover { 
+    background-color: #FBFBFE; 
+    border-color: #1C1C1C; 
+    color: #1C1C1C; 
+}
+
+.m-btn2 { 
+    background-color: #FBFBFE; 
+    border-color: #C8102E; 
+    color: #C8102E; 
+}
+
+.m-btn2:hover { 
+    background-color: #FBFBFE; 
+    border-color: #1C1C1C; 
+    color: #1C1C1C; 
+}
+
+.m-btn2:active { 
+    background-color: #FBFBFE; 
+    border-color: #1C1C1C; 
+    color: #1C1C1C; 
+}
+
+.m-btn2 svg path { 
+    fill: #384556; 
+}
+
+.m-btn2:hover svg path { 
+    fill: #FBFBFE; 
+}
+
+.m-text {
+    color: #C8102E; 
+}
+
+.modal-header h3 {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0;
 }
 
 /* Container 1 */
@@ -410,4 +498,26 @@ input:checked + .slider .label-off {
 
 .social img:hover {
     transform: scale(1.2);
+}
+
+/* Order buttons */
+
+.addcart {
+    background-color: white;
+    color: var(--red);
+    border: none;
+    padding:10px 15px;
+    margin: 5px;
+    border-radius:8px;
+    font-size:1.05em;
+}
+
+.placeorder {
+    background-color: var(--red);
+    color: white;
+    border: none;
+    padding:10px 15px;
+    margin: 5px 0px 5px 5px;
+    border-radius:8px;
+    font-size:1.05em;
 }

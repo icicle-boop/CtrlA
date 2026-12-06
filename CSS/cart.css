@@ -1,0 +1,225 @@
+:root {
+    --black: #1C1C1C;
+    --red: #C8102E;
+    --dkred: #6B0919;
+}
+
+.left, .right {
+    padding: 15px 30px;
+}
+
+.left h2 {
+    color: white;
+    text-align: left;
+    font-size: 1.75em;
+    text-transform: none;
+    margin-bottom: 0;
+}
+
+.left p {
+    font-size: small;
+    margin: 5px 5px;
+}
+
+.right {
+    margin: 20px;
+    background-color: white;
+}
+
+.right * {
+    color: var(--black);
+}
+
+.right h1 {
+    font-size: 2em;
+    color: var(--black);
+    margin: 0 0 1em 0;
+    padding-top: 1rem;
+    line-height: 2rem;
+}
+
+.right h3 {
+    font-size: 1.5em;
+    color: var(--red);
+    margin: 0em 0 0.5em 0;
+}
+
+.cart-items {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: 1fr 2fr;
+    align-items: end;
+    margin-top: 20px;
+    border-top: 2px solid white;
+    padding: 10px 0 0 0;
+}
+
+.cart-items div {
+    padding: 0;
+}
+
+.cart-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background-color: white;
+}
+
+.cart-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.item-specs {
+    margin: 15px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    text-align: center;
+}
+
+.item-specs div {
+    border: 1px dashed var(--red);
+    padding: 3px 0;
+    width: 95%;
+    font-family: "Iowan Old Style", Baskerville, serif;
+}
+
+#theme, #profile, #switch, #price, #qty {
+    font-family: 'Inter', sans-serif;
+    font-weight: bold;
+    font-size: 115%;
+}
+
+.quanti-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.contact {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0;
+    align-items: center;
+}
+
+.contact a {
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--red);
+}
+
+.block {
+    padding: 0 0.5rem;
+    margin-bottom: 1em;
+}
+
+.block a {
+    color: var(--red);
+    text-align: center;
+    font-size: 8pt;
+}
+
+#name {
+    font-weight: bold;
+}
+
+#phonenum {
+    font-size: 10pt;
+    color: gray;
+}
+
+#address {
+    font-size: 10pt;
+}
+
+.calcu {
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+}
+
+.calcu div {
+    padding: 0.5rem;
+}
+
+p.calcu {
+    color: green;
+}
+
+.paymethod {
+    border: 2px solid var(--red);
+    border-radius: 15px;
+    padding: 1rem;
+}
+
+.paymethod p {
+    line-height: 1rem;
+}
+
+.pay-mtd-btn {
+    width: 100%;
+    padding: 0.5rem 0;
+    background-color: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.pay-mtd-btn:active {
+    font-weight: bold;
+}
+
+.pay-mtd-btn.selected .method-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.method-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.method-label {
+    font-weight: normal;
+}
+
+.method-icon {
+    width: 24px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.method-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--red);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.method-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    fill: none;
+}
