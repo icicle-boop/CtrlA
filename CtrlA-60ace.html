@@ -115,50 +115,52 @@
         <p>60% Keyboard | 61-key Keyboard | Mini Keyboard</p>
         <h4>₱ 2,599 – ₱ 3,999</h4>
         <p>Keycaps Theme:</p>
-        <div class="button-options">
-          <input type="radio" name="theme" id="heart" checked>
-          <label for="heart">Heart</label>
-          <input type="radio" name="theme" id="club">
-          <label for="club">Club</label>
-          <input type="radio" name="theme" id="diamond">
-          <label for="diamond">Diamond</label>
-          <input type="radio" name="theme" id="spade">
-          <label for="spade">Spade</label>
-        </div>
-        <p>Keycaps Profile:</p>
-        <div class="button-options">
-          <input type="radio" name="profile" id="cherry" checked>
-          <label for="cherry">Cherry</label>
-          <input type="radio" name="profile" id="oem">
-          <label for="oem">OEM</label>
-          <input type="radio" name="profile" id="sa">
-          <label for="sa">SA</label>
-          <input type="radio" name="profile" id="xda">
-          <label for="xda">XDA</label>
-          <input type="radio" name="profile" id="dsa">
-          <label for="dsa">DSA</label>
-        </div>
-        <p>Switch Type:</p>
-        <div class="button-options">
-          <input type="radio" name="switch" id="linear" checked>
-          <label for="linear">Linear</label>
-          <input type="radio" name="switch" id="tactile">
-          <label for="tactile">Tactile</label>
-          <input type="radio" name="switch" id="clicky">
-          <label for="clicky">Clicky</label>
-          <input type="radio" name="switch" id="silent">
-          <label for="silent">Silent</label>
-        </div>
-        <hr>
-        <div class="order-row" align="right" style="padding: 0px">
-          <div class="qtybuttons">
-              <span class="minus">–</span>
-              <span class="num">01</span>
-              <span class="plus">+</span>
+        <form action = "add_to_cart.php" method="post" >
+          <div class="button-options">
+            <input type="radio" name="theme" id="heart" value="Heart" checked>
+            <label for="heart">Heart</label>
+            <input type="radio" name="theme" id="club" value="Club">
+            <label for="club">Club</label>
+            <input type="radio" name="theme" id="diamond" value="Diamond">
+            <label for="diamond">Diamond</label>
+            <input type="radio" name="theme" id="spade" value="Spade">
+            <label for="spade">Spade</label>
           </div>
-          <button type="button" class="addcart">Add to cart</button>
-          <button type="button" class="placeorder">Buy now</button>
-        </div>
+          <p>Keycaps Profile:</p>
+          <div class="button-options">
+            <input type="radio" name="profile" id="cherry" value="Cherry" checked>
+            <label for="cherry">Cherry</label>
+            <input type="radio" name="profile" id="oem" value="OEM">
+            <label for="oem">OEM</label>
+            <input type="radio" name="profile" id="sa" value="SA">
+            <label for="sa">SA</label>
+            <input type="radio" name="profile" id="xda" value="XDA">
+            <label for="xda">XDA</label>
+            <input type="radio" name="profile" id="dsa" value="DSA">
+            <label for="dsa">DSA</label>
+          </div>
+          <p>Switch Type:</p>
+          <div class="button-options">
+            <input type="radio" name="switch" id="linear" value="Linear" checked>
+            <label for="linear">Linear</label>
+            <input type="radio" name="switch" id="tactile" value="Tactile">
+            <label for="tactile">Tactile</label>
+            <input type="radio" name="switch" id="clicky" value="Clicky">
+            <label for="clicky">Clicky</label>
+            <input type="radio" name="switch" id="silent" value="Silent">
+            <label for="silent">Silent</label>
+          </div>
+          <hr>
+          <div class="order-row" align="right" style="padding: 0px">
+            <div class="qtybuttons">
+                <span class="minus">–</span>
+                <span class="num">01</span>
+                <span class="plus">+</span>
+            </div>
+            <button type="submit" value="60" class="addcart">Add to cart</button>
+            <button type="submit" value="60" class="placeorder">Buy now</button>
+          </div>
+        </form>
       </div>
     </div>
     
