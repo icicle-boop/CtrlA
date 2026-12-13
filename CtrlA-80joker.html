@@ -116,7 +116,8 @@
         <h4>₱ 3,100 – ₱ 5,299</h4>
         <p>Keycaps Theme:</p>
         <form action="add_to_cart.php" method="post">
-          <input type="radio" name="theme" id="heart" value="Heart" checked>
+          <div class="button-options">
+            <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
             <input type="radio" name="theme" id="club" value="Club">
             <label for="club">Club</label>
@@ -156,8 +157,8 @@
                 <span class="num">1</span>
                 <span class="plus">+</span>
             </div>
-            <button type="submit" value="80" class="addcart">Add to cart</button>
-            <button type="submit" value="80" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="80" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="80" class="placeorder">Buy now</button>
           </div>
         </form>
       </div>
