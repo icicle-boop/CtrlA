@@ -16,7 +16,7 @@ session_start();
 
     <div class="demo-grid">
         <div><span class="lbl"></span>
-            <form class="su su--red" action="signup.php" method="post" data-signup aria-labelledby="cb-title">
+            <form class="su su--red" action="newaccount.php" method="post" data-signup aria-labelledby="cb-title">
             <div class="su-brand"><span class="su-mark"><img src="Icons/person.svg" height="18px"></span>CtrlA</div>
                 <h2 class="su-title" id="cb-title">Sign Up</h2>
                 <p class="su-note"><span class="su-req" aria-hidden="true">*</span> Required field</p>

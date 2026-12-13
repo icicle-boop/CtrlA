@@ -5,9 +5,9 @@ document.getElementById('login-form').addEventListener('submit', async function 
   try {
     var res  = await fetch('login.php', { method: 'POST', body: new FormData(this) });
     var data = await res.json();
-    if (data.ok) location.href = 'CtrlA-main.html';   // proceed
-    else msg.textContent = data.message;              // "Email not registered." / "Incorrect password."
+    if (data.ok) location.href = 'CtrlA-main.html';
+    else msg.textContent = data.message;
   } catch (err) {
     msg.textContent = 'Could not reach the server. Is XAMPP running?';
   }
-}
+});
