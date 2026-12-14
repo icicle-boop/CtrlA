@@ -1,5 +1,5 @@
 <?php
-require_once 'PHP/pages.php';
+require_once 'pages.php';
 
 header("Content-Type: application/json");
 

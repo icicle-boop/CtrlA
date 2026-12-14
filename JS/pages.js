@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     const priceDisplay = document.getElementById("product-price");
     
     try {    
-        const response = await fetch("PHP/prices.php");
+        const response = await fetch("../PHP/prices.php");
         const data = await response.json();
 
         // Gets keyboard ID and its price

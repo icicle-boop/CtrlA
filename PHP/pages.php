@@ -9,14 +9,16 @@ try {
 
     /* Ref: https://www.php.net/manual/en/pdo.connections.php */
     $conn = new PDO(
-        "mysql: host=$host; dbname=$dbname; charset=utf8mb4",
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
         $password
     );
 
     $conn -> setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-
-    die ("Database connection failed: " . $e->getMessage());
+    http_response_code(500);
+    header("Content-Type: application/json");
+    echo json_encode(["error" => "Database connection failed: " . $e->getMessage()]);
+    exit;
 }
 ?>
