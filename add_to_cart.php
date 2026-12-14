@@ -1,5 +1,6 @@
 <?php
 include('conn.php');
+include('PHP/pages.php');
 if (isset($_POST['add'])) {
         $case_id = $_POST['add'];
         $theme = $_POST['theme'];
