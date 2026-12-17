@@ -113,9 +113,10 @@
       <div class="details">
         <h1>The Ace Series by Ctrl <span class="gradient">A</span></h1>
         <p>60% Keyboard | 61-key Keyboard | Mini Keyboard</p>
-        <h4>₱ 2,599 – ₱ 3,999</h4>
+        <h4 id="product-price">₱ 0</h4>
         <p>Keycaps Theme:</p>
-        <form action = "add_to_cart.php" method="post" >
+        <form action = "add_to_cart.php" method="post">
+          <input type="hidden" name="case_id" value="60">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -154,11 +155,12 @@
           <div class="order-row" align="right" style="padding: 0px">
             <div class="qtybuttons">
                 <span class="minus">–</span>
-                <span class="num">01</span>
+                <span class="num">1</span>
                 <span class="plus">+</span>
+                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
-            <button type="submit" value="60" class="addcart">Add to cart</button>
-            <button type="submit" value="60" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="60" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="60" class="placeorder">Buy now</button>
           </div>
         </form>
       </div>
