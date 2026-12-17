@@ -1,23 +1,66 @@
 <?php
-include('conn.php');
+
+session_start();
+require_once 'conn.php';
 
 if (isset($_POST['add'])) {
         $f_name   = $_POST['f_name'];
         $l_name   = $_POST['l_name'];
         $email    = $_POST['email'];
         $phone    = $_POST['phone'];
-        $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $password = password_hash(trim($_POST['password']), PASSWORD_DEFAULT);
         
         $checkEmail = "SELECT * from user_account where email = '$email'";
-        $result = mysqli_query($connection, $checkEmail);
+        $result = $connection->query($checkEmail);
         $count = mysqli_num_rows($result);
 
-        if ($count > 0) echo "This email is already taken.";
-        else {
-            mysqli_query($connection, "INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
-            header("Location: index.html");        
+        if ($count > 0) {
+            $_SESSION['register_error'] = 'Email is already registered!';
+            $_SESSION['active_form'] = 'register';
         }
-    
+        else {
+            mysqli_query($connection, "INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");        
+        }
+
+        header("Location: index.html");
         exit;
     }
+
+if (isset($_POST['login'])) {
+    $email = $_POST['email'];
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+    $sql = "SELECT * FROM user_account WHERE email = '$email'";
+
+    $result = $connection->query($sql);
+    if($result->num_rows>0) {
+        $user = $result->fetch_assoc();
+        echo $user['password_hash'] ;
+        echo $password;
+        if(password_verify($password, $user['password_hash'])) {
+            $_SESSION['name'] = $user['f_name'];
+            $_SESSION['email'] = $user['email'];
+
+            //if ($user['role] === 'admin') {} *add when meron nang roles
+            echo 'logged in';
+            exit;
+        }
+    }
+/*
+    $_SESSION['login_error'] = 'Incorrect email or password';
+    $_SESSION['active_form'] = 'login';
+    echo 'wrong!';
+    exit;*/
+}
+
+
+$errors = [
+    'login' => $_SESSION['login_error'] ?? '',
+    'register' => $_SESSION['register_error'] ?? ''
+];
+
+function showError($error) {
+    return !empty($error) ? "<p class='error-message'>$error</p>" : '';
+}
+
 ?>
