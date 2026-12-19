@@ -181,6 +181,7 @@ button {
 
 .logo h1 {
     font-size: 30px;
+    font-weight: bold;
     margin: 0;
     line-height: 1;
 }
@@ -558,4 +559,12 @@ input:checked + .slider .label-off {
     margin: 5px 0px 5px 5px;
     border-radius:8px;
     font-size:1.05em;
+}
+
+.newuser {
+    color: #C8102E;
+}
+
+.newuser:hover {
+    color: #AB3D4F;
 }

@@ -532,6 +532,10 @@ tbody tr:hover {
     background: #FAFAFA;
 }
 
+.keytheme {
+    color: var(--black);
+}
+
 .product {
     display: flex;
     align-items: center;
