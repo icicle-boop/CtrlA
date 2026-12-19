@@ -120,10 +120,6 @@ include('conn.php');
         <section class="view active" id="view-profile">
             <h4 class="mb-4">My Profile</h4>
 
-            <?php if ($saved): ?>
-                <div class="alert alert-success">Your changes were saved.</div>
-            <?php endif; ?>
-
             <div class="row">
                 <div class="col-xl-4 mb-4">
                     <div class="card">
