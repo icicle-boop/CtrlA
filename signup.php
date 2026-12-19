@@ -37,11 +37,12 @@ if (isset($_POST['login'])) {
         $user = $result->fetch_assoc();
         $hash = (string) $user['password_hash'];
         if(password_verify($password, $hash)) {
+            $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['name'] = $user['f_name'];
             $_SESSION['email'] = $user['email'];
 
             //if ($user['role'] === 'admin') {} *add when meron nang roles
-            echo 'logged in';
+            header("Location: user_profile.php");
             exit;
         }
     }
