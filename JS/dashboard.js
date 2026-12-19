@@ -783,7 +783,7 @@ function renderKeycapInventory() {
     const body = keycaps.map(keycap => `
         <tr>
             <td>
-                <strong>${esc(keycap.theme)}</strong>
+                <div class="keytheme">${esc(keycap.theme)}</div>
                 <div class="sku">KEYCAPS-${esc(keycap.id)}</div>
             </td>
             <td>${esc(keycap.profile)}</td>
