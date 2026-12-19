@@ -560,3 +560,11 @@ input:checked + .slider .label-off {
     border-radius:8px;
     font-size:1.05em;
 }
+
+.newuser {
+    color: #C8102E;
+}
+
+.newuser:hover {
+    color: #AB3D4F;
+}

@@ -21,6 +21,9 @@ include('conn.php');
         return htmlspecialchars((string) $v, ENT_QUOTES);
     }
     $initials = strtoupper(substr($u['f_name'], 0, 1) . substr($u['l_name'], 0, 1));
+    $orderRows = $connection->query("SELECT order_id, cart_item_id FROM orders WHERE user_id = $uid ORDER BY order_id DESC");    
+    $addrRows  = $connection->query("SELECT recipient_name, is_default, phone, street, barangay, city, province, postal_code FROM address WHERE user_id = $uid");
+
 ?>
 
 <!DOCTYPE html>
@@ -31,7 +34,11 @@ include('conn.php');
     <title>CtrlA - My Profile</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
+
+    <!--BOOTSTRAP-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
     <link href="CSS/user_profile.css" rel="stylesheet">
 </head>
 <body>
@@ -119,10 +126,6 @@ include('conn.php');
     <div class="content">
         <section class="view active" id="view-profile">
             <h4 class="mb-4">My Profile</h4>
-
-            <?php if ($saved): ?>
-                <div class="alert alert-success">Your changes were saved.</div>
-            <?php endif; ?>
 
             <div class="row">
                 <div class="col-xl-4 mb-4">

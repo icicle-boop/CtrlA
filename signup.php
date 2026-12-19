@@ -19,12 +19,21 @@ if (isset($_POST['add'])) {
             $_SESSION['active_form'] = 'register';
         }
         else {
-            mysqli_query($connection, "INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");        
+            $insert = mysqli_query($connection,"INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
+
+        if ($insert) {
+            $_SESSION = [];
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = (int) $connection->insert_id;
+            $_SESSION['name']    = $_POST['f_name'];
+            $_SESSION['email']   = $_POST['email'];
+            unset($_SESSION['register_error'], $_SESSION['active_form']);
         }
 
-        header("Location: index.html");
+        header("Location: user_profile.php");
         exit;
     }
+}
 
 if (isset($_POST['login'])) {
     $email = $_POST['email'];
@@ -38,11 +47,13 @@ if (isset($_POST['login'])) {
         echo $user['password_hash'] ;
         echo $password;
         if(password_verify($password, $user['password_hash'])) {
+            $_SESSION['user_id'] = (int) $user['user_id'];
             $_SESSION['name'] = $user['f_name'];
             $_SESSION['email'] = $user['email'];
 
             //if ($user['role] === 'admin') {} *add when meron nang roles
             echo 'logged in';
+            header("Location: user_profile.php");
             exit;
         }
     }
