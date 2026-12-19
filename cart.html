@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>The Ace Series • Ctrl A</title>
+    <title>My Cart • Ctrl A</title>
     <link rel="stylesheet" href="CSS/cart.css">
     <link rel="stylesheet" href="CSS/pages.css">
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
@@ -18,16 +18,16 @@
   </head>
   <body>
     <div class="header">
-    <a href="CtrlA-main.html" style="text-decoration:none">
+    <a href="index.html" style="text-decoration:none">
     <div class="logo">
         <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
-        <h1>Ctrl A</h1>
+        <h1 style="font-weight:bold">Ctrl A</h1>
     </div>
     </a>
     <div class="header-items">
-    <a href="CtrlA-main.html">Home</a>
+    <a href="index.html">Home</a>
     <div class="dropdown">
-        <a href="CtrlA-main.html#collection">Collection ▾</a>
+        <a href="index.html#collection">Collection ▾</a>
         <div class="dropdown-content">
         <a href="CtrlA-60ace.html">60% Ace</a>
         <a href="CtrlA-65jack.html">65% Jack</a>
@@ -57,8 +57,6 @@
     </div>
     </div>
 
-<<<<<<< Updated upstream
-=======
     <!-- Sign-Up Modal -->
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="google" viewBox="0 0 16 16">
@@ -78,7 +76,7 @@
           </div>
 
           <div class="modal-body p-5 pt-0">
-            <form>
+            <form action="signup.php" method="post">
               <div class="form-floating mb-3">
                 <input type="email" class="form-control rounded-3" id="floatingInput" placeholder="name@example.com">
                 <label for="floatingInput">Email address</label>
@@ -87,8 +85,9 @@
                 <input type="password" class="form-control rounded-3" id="floatingPassword" placeholder="Password">
                 <label for="floatingPassword">Password</label>
               </div>
-              <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" type="submit">Log-in</button>
+              <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit">Log-in</button>
               <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <hr class="my-4">
             </form>
           </div>
         </div>
@@ -96,7 +95,6 @@
     </div>
     <!-- Sign-Up Modal END -->
 
->>>>>>> Stashed changes
     <div class="container1">
       <div class="left">
         <h1>My Cart</h1>
@@ -108,13 +106,13 @@
             <h2>Ace Keyboard</h2>
             <p>Mini Keyboard with 61 keys</p>
             <div class="item-specs">
-              <div>Theme<br><span id="theme">Heart</span></div>
-              <div>Profile<br><span id="profile">Cherry</span></div>
-              <div>Switch<br><span id="switch">Linear</span></div>
+              <div>Theme<br><span id="theme"></span></div>
+              <div>Profile<br><span id="profile"></span></div>
+              <div>Switch<br><span id="switch"></span></div>
             </div>
             <div class="quanti-price">
-              <div>Quantity: <span id="qty">2</span></div>
-              <div>Item Price: <span id="price">₱ 7,818.00</span></div>
+              <div>Quantity: <span id="qty"></span></div>
+              <div>Item Price: <span id="price"></span></div>
             </div>
           </div>
         </div>
@@ -126,13 +124,13 @@
             <h2>Knave Keyboard</h2>
             <p>Compact Tenkeyless Keyboard with 84 keys</p>
             <div class="item-specs">
-              <div>Theme<br><span id="theme">Club</span></div>
-              <div>Profile<br><span id="profile">DSA</span></div>
-              <div>Switch<br><span id="switch">Clicky</span></div>
+              <div>Theme<br><span id="theme"></span></div>
+              <div>Profile<br><span id="profile"></span></div>
+              <div>Switch<br><span id="switch"></span></div>
             </div>
             <div class="quanti-price">
-              <div>Quantity: <span id="qty">1</span></div>
-              <div>Item Price: <span id="price">₱ 3,329.00</span></div>
+              <div>Quantity: <span id="qty"></span></div>
+              <div>Item Price: <span id="price"></span></div>
             </div>
           </div>
         </div>
