@@ -1,3 +1,28 @@
+<?php
+session_start();
+include('conn.php');
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit;
+}
+
+$uid = (int) $_SESSION['user_id'];
+
+// Fetch order history for the logged-in user
+$orderQuery = "SELECT * FROM cart_items WHERE user_id = '$uid' AND order_is_placed = 0";
+$orderResult = mysqli_query($connection, $orderQuery);
+$orderResult2 = mysqli_query($connection, $orderQuery);
+$orderRows = mysqli_num_rows($orderResult);
+
+$amount = 0;
+
+while ($h = $orderResult2->fetch_assoc()): 
+  $amount += $h['total_amount'];
+endwhile;
+
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -49,7 +74,7 @@
     </button>
     
     <!-- Sign-up button -->
-      <?php 
+    <?php 
         if (isset($_SESSION['user_id'])): ?>
         <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
           <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">
@@ -67,15 +92,6 @@
     </div>
 
     <!-- Sign-Up Modal -->
-    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
-      <symbol id="google" viewBox="0 0 16 16">
-        <path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"></path>
-      </symbol>
-      <symbol id="facebook" viewBox="0 0 16 16">
-        <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"></path>
-      </symbol>
-    </svg>
-
     <div class="modal fade" tabindex="-1" id="signin-modal">
       <div class="modal-dialog">
         <div class="modal-content rounded-4 shadow">
@@ -85,7 +101,7 @@
           </div>
 
           <div class="modal-body p-5 pt-0">
-            <form>
+            <form action="signup.php" method="post">
               <div class="form-floating mb-3">
                 <input type="email" class="form-control rounded-3" id="floatingInput" placeholder="name@example.com">
                 <label for="floatingInput">Email address</label>
@@ -94,7 +110,7 @@
                 <input type="password" class="form-control rounded-3" id="floatingPassword" placeholder="Password">
                 <label for="floatingPassword">Password</label>
               </div>
-              <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" type="submit">Log-in</button>
+              <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit" style="background-color: #C8102E; color: white;">Log-in</button>
               <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
             </form>
           </div>
@@ -105,45 +121,31 @@
 
     <div class="container1">
       <div class="left">
-        <form action="add_to_cart.php" method="post">
         <h1>My Cart</h1>
-        <div class="cart-items">
-          <div class="cart-image">
-            <img src="Images/60ace_image.jpg" width="100%">
-          </div>
-          <div>
-            <h2>Ace Keyboard</h2>
-            <p>Mini Keyboard with 61 keys</p>
-            <div class="item-specs">
-              <div>Theme<br><span id="theme"><?php =htmlspecialchars($result['theme'])?></span></div>
-              <div>Profile<br><span id="profile"><?php =htmlspecialchars($result['profile'])?></span></div>
-              <div>Switch<br><span id="switch"><?php =htmlspecialchars($switch)?></span></div>
-            </div>
-            <div class="quanti-price">
-              <div>Quantity: <span id="qty"></span></div>
-              <div>Item Price: <span id="price"></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="cart-items">
-          <div class="cart-image">
-            <img src="Images/75knave_image.jpg" width="100%">
-          </div>
-          <div>
-            <h2>Knave Keyboard</h2>
-            <p>Compact Tenkeyless Keyboard with 84 keys</p>
-            <div class="item-specs">
-              <div>Theme<br><span id="theme"></span></div>
-              <div>Profile<br><span id="profile"></span></div>
-              <div>Switch<br><span id="switch"></span></div>
-            </div>
-            <div class="quanti-price">
-              <div>Quantity: <span id="qty"></span></div>
-              <div>Item Price: <span id="price"></span></div>
-            </div>
+        <div class="card">
+          <div class="card-body">
+            <?php if ($orderResult && $orderRows > 0): ?>
+              <table class="tbl">
+                <tr><th>Keyboard</th><th>Theme</th><th>Profile</th><th>Switch</th><th>Qty</th><th>Total</th></tr>
+                <?php while ($o = $orderResult->fetch_assoc()): ?>
+                  <?php $id = $o['keycaps_id']?>
+                  <?php $keycapresult = mysqli_query($connection, "SELECT * FROM keycaps WHERE keycaps_id = '$id'");?>
+                  <?php $i = $keycapresult->fetch_assoc();?>
+                  <tr>
+                    <td><?= htmlspecialchars($o['case_id'])?>% Keyboard</td>
+                    <td><?= htmlspecialchars($i['theme']) ?></td>
+                    <td><?= htmlspecialchars($i['profile']) ?></td>
+                    <td><?= htmlspecialchars($o['switch_type']) ?></td>
+                    <td><?= htmlspecialchars($o['quantity']) ?></td>
+                    <td>₱<?= number_format($o['total_amount']) ?></td>
+                  </tr>
+                <?php endwhile; ?>
+              </table>
+            <?php else: ?>
+              <p class="empty">You have nothing in your cart.</p>
+            <?php endif; ?>
           </div>
         </div>
-        </form>
       </div>
       <div class="right">
         <h1>Order Summary</h1>
@@ -168,8 +170,8 @@
         </div>
         <h3>Payment Details</h3>
         <div class="calcu">
-          <div>Subtotal (0 items)</div>
-          <div>0.00</div>
+          <div>Subtotal (<?= $orderRows ?> items)</div>
+          <div>₱<?= number_format($amount, 2)?></div>
         </div>
         <div class="calcu">
           <div>Shipping Fee</div>
@@ -178,12 +180,12 @@
         <hr style="width:95%">
         <div class="calcu" style="font-weight: bold; font-size: 120%; padding-bottom:1em;">
           <div>Total Payment</div>
-          <div>0.00</div>
+          <div>₱<?= number_format($amount, 2) ?></div>
         </div>
         <div class="paymethod">
           <h3>Payment Method</h3>
           <!--Cash on Delivery-->
-          <button type="button" class="pay-mtd-btn">
+          <button class="pay-mtd-btn" type="radio" checked>
             <span class="method-name">
               <span class="method-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -205,7 +207,7 @@
             </span>
           </button>
           <!--e-Wallet-->
-          <button type="button" class="pay-mtd-btn" type="radio" check>
+          <button class="pay-mtd-btn" type="radio" check>
             <span class="method-name">
               <span class="method-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="E-wallet">
@@ -224,7 +226,7 @@
             </span>
           </button>
           <!--Online Banking-->
-          <button type="button" class="pay-mtd-btn" type="radio" check>
+          <button class="pay-mtd-btn" type="radio" check>
             <span class="method-name">
               <span class="method-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -249,7 +251,7 @@
           </button>
         </div>
         <div align="right" style="padding:0">
-          <button type="button" class="placeorder">Place order</button>
+          <button type="submit" class="placeorder">Place order</button>
         </div>
       </div>
     </div>

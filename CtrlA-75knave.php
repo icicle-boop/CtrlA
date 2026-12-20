@@ -43,7 +43,7 @@
     <a href="CtrlA-about.php">About Us</a>
     
     <!-- Cart button -->
-    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
         <circle cx="8" cy="21" r="1" />
         <circle cx="19" cy="21" r="1" />
@@ -150,6 +150,7 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
+                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
             <button type="submit" name="add" value="75" class="addcart">Add to cart</button>
             <button type="submit" name="order" value="75" class="placeorder">Buy now</button>
