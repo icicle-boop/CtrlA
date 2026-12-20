@@ -437,6 +437,11 @@ input:checked + .slider .label-off {
     padding: 1em 6em 1em 6em;
 }
 
+.container4 h2 {
+    color: var(--red);
+    margin-bottom: 25px;
+}
+
 .twocol {
     display: grid;
     grid-template-columns: 1fr;
