@@ -1,3 +1,23 @@
+<?php 
+
+session_start(); 
+require_once 'conn.php';
+$uid = (int) $_SESSION['user_id'];
+
+$result = $connection->query("SELECT * FROM cart_items WHERE user_id = $uid");
+
+
+if ($result->num_rows > 0) {
+        while ($item = $result->fetch_assoc()) {
+            $case_id = $item['case_id'];
+            $theme = $item['theme'];
+            $profile = $item['profile'];
+            $switch = $item['switch_name'];
+        }
+}
+
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -18,29 +38,29 @@
   </head>
   <body>
     <div class="header">
-    <a href="index.html" style="text-decoration:none">
+    <a href="index.php" style="text-decoration:none">
     <div class="logo">
         <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
         <h1 style="font-weight:bold">Ctrl A</h1>
     </div>
     </a>
     <div class="header-items">
-    <a href="index.html">Home</a>
+    <a href="index.php">Home</a>
     <div class="dropdown">
-        <a href="index.html#collection">Collection ▾</a>
+        <a href="index.php#collection">Collection ▾</a>
         <div class="dropdown-content">
-        <a href="CtrlA-60ace.html">60% Ace</a>
-        <a href="CtrlA-65jack.html">65% Jack</a>
-        <a href="CtrlA-75knave.html">75% Knave</a>
-        <a href="CtrlA-80joker.html">80% Joker</a>
-        <a href="CtrlA-96queen.html">96% Queen</a>
-        <a href="CtrlA-100king.html">100% King</a>
+        <a href="CtrlA-60ace.php">60% Ace</a>
+        <a href="CtrlA-65jack.php">65% Jack</a>
+        <a href="CtrlA-75knave.php">75% Knave</a>
+        <a href="CtrlA-80joker.php">80% Joker</a>
+        <a href="CtrlA-96queen.php">96% Queen</a>
+        <a href="CtrlA-100king.php">100% King</a>
         </div>
     </div>
-    <a href="CtrlA-about.html">About Us</a>
+    <a href="CtrlA-about.php">About Us</a>
     
     <!-- Cart button -->
-    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
         <circle cx="8" cy="21" r="1" />
         <circle cx="19" cy="21" r="1" />
@@ -120,9 +140,9 @@
             <h2>Ace Keyboard</h2>
             <p>Mini Keyboard with 61 keys</p>
             <div class="item-specs">
-              <div>Theme<br><span id="theme"><?php =htmlspecialchars($result['theme'])?></span></div>
-              <div>Profile<br><span id="profile"><?php =htmlspecialchars($result['profile'])?></span></div>
-              <div>Switch<br><span id="switch"><?php =htmlspecialchars($switch)?></span></div>
+              <div>Theme<br><span id="theme"><?= htmlspecialchars($result['theme'])?></span></div>
+              <div>Profile<br><span id="profile"><?= htmlspecialchars($result['profile'])?></span></div>
+              <div>Switch<br><span id="switch"><?= htmlspecialchars($switch)?></span></div>
             </div>
             <div class="quanti-price">
               <div>Quantity: <span id="qty"></span></div>

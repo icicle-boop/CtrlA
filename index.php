@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+$message = $_SESSION['success_message'] ?? '';
+
+function success_message($message) {
+    return !empty($message) ? "<p class='success-message'>$message</p>" : '';
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -15,6 +26,7 @@
 
   </head>
   <body>
+    <?= success_message($message);?>
     <div class="header">
       <a href="index.php" style="text-decoration:none">
         <div class="logo">

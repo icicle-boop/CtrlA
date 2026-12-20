@@ -48,6 +48,15 @@ div {
     padding: 30px;
 }
 
+.success-message {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid var(--black);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
 img {
     -webkit-user-drag: none;
     vertical-align: baseline;
