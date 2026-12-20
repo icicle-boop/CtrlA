@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 01:52 PM
+-- Generation Time: Dec 20, 2026 at 03:55 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -50,11 +50,26 @@ CREATE TABLE `address` (
 CREATE TABLE `cart_items` (
   `cart_item_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
+  `case_id` varchar(3) NOT NULL,
+  `keycaps_id` int(11) NOT NULL,
+  `switch_type` varchar(50) NOT NULL,
   `quantity` int(11) NOT NULL,
   `order_date` date NOT NULL,
   `total_amount` int(11) NOT NULL,
-  `status` varchar(50) NOT NULL
+  `order_is_placed` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `cart_items`
+--
+
+INSERT INTO `cart_items` (`cart_item_id`, `user_id`, `case_id`, `keycaps_id`, `switch_type`, `quantity`, `order_date`, `total_amount`, `order_is_placed`) VALUES
+(6, 21, '60', 9, 'Clicky', 1, '2026-12-20', 4489, 0),
+(8, 21, '65', 9, 'Silent', 0, '2026-12-20', 0, 0),
+(9, 21, '60', 9, 'Clicky', 2, '2026-12-20', 8978, 0),
+(10, 21, '60', 6, 'Clicky', 3, '2026-12-20', 8697, 0),
+(11, 23, '75', 6, 'Tactile', 1, '2026-12-20', 3779, 0),
+(12, 23, '80', 1, 'Linear', 2, '2026-12-20', 9018, 0);
 
 -- --------------------------------------------------------
 
@@ -67,20 +82,21 @@ CREATE TABLE `cases` (
   `case_name` varchar(50) NOT NULL,
   `description` varchar(100) NOT NULL,
   `stock_quantity` int(11) DEFAULT NULL,
-  `price` int(11) NOT NULL
+  `price` int(11) NOT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'Available'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `cases`
 --
 
-INSERT INTO `cases` (`case_id`, `case_name`, `description`, `stock_quantity`, `price`) VALUES
-('100', 'King', 'desc', 1, 3099),
-('60', 'Ace', 'desc', 1, 2899),
-('65', 'Jack', 'desc', 1, 3299),
-('75', 'Knave', 'desc', 1, 3199),
-('80', 'Joker', 'desc', 1, 3499),
-('96', 'Queen', 'desc', 1, 3399);
+INSERT INTO `cases` (`case_id`, `case_name`, `description`, `stock_quantity`, `price`, `status`) VALUES
+('100', 'King', 'desc', 10, 3099, 'Available'),
+('60', 'Ace', 'desc', 1, 2899, 'Available'),
+('65', 'Jack', 'desc', 1, 3299, 'Available'),
+('75', 'Knave', 'desc', 1, 3199, 'Available'),
+('80', 'Joker', 'desc', 1, 3499, 'Available'),
+('96', 'Queen', 'desc', 1, 3399, 'Available');
 
 -- --------------------------------------------------------
 
@@ -100,23 +116,34 @@ CREATE TABLE `contains` (
 --
 
 INSERT INTO `contains` (`cart_item_id`, `case_id`, `keycaps_id`, `switch_name`) VALUES
-(9, 'ca', 1, 'Clicky'),
-(10, '75', 1, 'Tactile'),
-(11, '', 1, 'Silent'),
-(12, '', 1, 'Clicky'),
-(13, '60', 1, 'Tactile'),
-(14, '100', 1, 'Tactile'),
-(15, '60', 0, 'Tactile'),
-(16, '75', 0, 'Linear'),
-(17, '65', 1, 'Linear'),
 (18, '75', 6, 'Linear'),
 (19, '65', 6, 'Linear'),
 (20, '65', 14, 'Linear'),
 (21, '60', 15, 'Silent'),
 (22, '60', 15, 'Silent'),
-(23, '65', 6, 'Clicky'),
-(24, '65', 6, 'Clicky'),
-(25, '65', 6, 'Clicky');
+(25, '65', 6, 'Clicky'),
+(26, '80', 10, 'Clicky'),
+(27, '96', 15, 'Silent'),
+(28, '65', 19, 'Tactile'),
+(29, '100', 12, 'Linear'),
+(30, '60', 11, 'Silent'),
+(31, '96', 15, 'Silent'),
+(32, '60', 6, 'Clicky'),
+(33, '60', 16, 'Silent'),
+(34, '60', 1, 'Linear'),
+(35, '60', 5, 'Clicky'),
+(36, '96', 5, 'Clicky'),
+(37, '80', 6, 'Clicky'),
+(38, '80', 19, 'Silent'),
+(39, '75', 11, 'Silent'),
+(40, '75', 6, 'Silent'),
+(41, '65', 1, 'Linear'),
+(42, '100', 18, 'Silent'),
+(43, '60', 1, 'Linear'),
+(44, '96', 9, 'Linear'),
+(45, '96', 9, 'Linear'),
+(46, '96', 9, 'Linear'),
+(47, '60', 1, 'Linear');
 
 -- --------------------------------------------------------
 
@@ -253,25 +280,19 @@ CREATE TABLE `user_account` (
   `email` varchar(100) NOT NULL,
   `phone` varchar(11) NOT NULL,
   `password_hash` varchar(260) NOT NULL,
-  `create_date` date NOT NULL
+  `create_date` date NOT NULL,
+  `admin` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `user_account`
 --
 
-INSERT INTO `user_account` (`user_id`, `f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES
-(2, 'ice', 'diaz', 'ice@gmail.com', '154879', '$2y$12$KD.dfHvLCXL1diIhDI1jl.U8Uk1roFH4bwlMm2vT8xm', '2026-12-05'),
-(3, 'irish', 'santos', 'irish@gmail.com', '6549525', '$2y$12$lt.qGlGgSAfigk7i4QiNfeDAcndDV6Rr.pMD/o69Ik1', '2026-12-05'),
-(4, 'grethel', 'mangalindan', 'grethel@gmail.com', '56489', '$2y$12$sdar2d6W.0hQd4zRsJoWoe.ZljeRUargrIxzNfmworT', '2026-12-05'),
-(5, 'vitorio', 'nonato', 'vitorioemail@gmail.com', '5649746', '$2y$12$khaFcXDlV86l49A.hCe1Cey6/0.6w1AnFFVZyLWZqnc', '2026-12-05'),
-(6, 'g', 'h', 'gghg@g', '446', '$2y$12$Hv/rAmtHQwztFb14DkactOZmGvljAPvuHcPmKhde/dX', '2026-12-06'),
-(7, 'hfsdg', 'hdash', 'dasg@gmail.com', '3217', '$2y$12$0NpAYMYwoZyL0picGBV5Q.5Zz4.1c73RD2IiutZZxj/', '2026-12-06'),
-(9, 'hfds', 'gdags', 'grethell@gmail.com', '3261326', '$2y$12$0IcMkLULKtX.UaW0FmHsWuGbcCp1mc3A4yAB5l2ukkq', '2026-12-06'),
-(10, 'yanel', 'evangelista', 'yanel@gmail.com', '454288', '$2y$12$eZn4Z7q7GtoQ59SAEGDB2OKW3K3.yCoK8x5SjjbPNJs', '2026-12-06'),
-(11, 'yanel', 'faye', 'yanelfaye@gmail.com', '12450', '$2y$12$h8x8gEc5jMV8vlqpEU7Zvulj8pJikQ9aZBT4YYS8sZD', '2026-12-06'),
-(12, 'Caryl', 'Boquio', 'carylboquio@gmail.com', '4659876', '$2y$12$eoMGqQzHP7rCCLs0K9rBa..rHtUv0QHq00tFhrXfTaB', '2026-12-06'),
-(13, 'ice', 'Alvarez', 'iodjas@gmail.com', '454', '$2y$10$IOcrXVMEYJJHjltECL1.tOSTdJVOlHl7umrlcwr9wL8', '2026-12-12');
+INSERT INTO `user_account` (`user_id`, `f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`, `admin`) VALUES
+(21, 'ice', 'alvarez', 'ice10@gmail.com', '12345678', '$2y$10$.y2bdkSZAEBo69E.l906IOe8crE3MzTY97kk7B8DtKyyvBGQ9H9eu', '2026-12-19', 0),
+(22, 'caryl', 'boquio', 'caryl@gmail.com', 'hello123456', '$2y$10$cpGBp8onJLNWG/55IzF6DupjUE17UtfOVtNwy87YxaEeF5PgnJ..a', '2026-12-19', 0),
+(23, 'bobby', 'diaz', 'bobby@gmail.com', '12345678', '$2y$10$TaK70HbV5lqvYITp1r29j.62cDaOpRZjf5eNrKF9vOkY5q9OPdOoS', '2026-12-19', 0),
+(24, 'admin', 'admin', 'admin@email.com', '87654321', '$2y$10$dl9d1/hCEh04hNCfSTdhT.ZeGTypQTXLJ1ojvvcvQCtcjld2vy8Fu', '2026-12-20', 1);
 
 --
 -- Indexes for dumped tables
@@ -289,7 +310,10 @@ ALTER TABLE `address`
 --
 ALTER TABLE `cart_items`
   ADD PRIMARY KEY (`cart_item_id`),
-  ADD KEY `user_id` (`user_id`);
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `keycaps_id` (`keycaps_id`),
+  ADD KEY `switch_type` (`switch_type`),
+  ADD KEY `case_id` (`case_id`);
 
 --
 -- Indexes for table `cases`
@@ -302,7 +326,10 @@ ALTER TABLE `cases`
 -- Indexes for table `contains`
 --
 ALTER TABLE `contains`
-  ADD PRIMARY KEY (`cart_item_id`,`case_id`,`keycaps_id`,`switch_name`);
+  ADD PRIMARY KEY (`cart_item_id`,`case_id`,`keycaps_id`,`switch_name`),
+  ADD KEY `case_id` (`case_id`),
+  ADD KEY `keycaps_id` (`keycaps_id`),
+  ADD KEY `switch_name` (`switch_name`);
 
 --
 -- Indexes for table `delivers`
@@ -369,13 +396,13 @@ ALTER TABLE `address`
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `cart_item_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `cart_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `contains`
 --
 ALTER TABLE `contains`
-  MODIFY `cart_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `cart_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
 --
 -- AUTO_INCREMENT for table `delivers`
@@ -405,7 +432,7 @@ ALTER TABLE `reviews`
 -- AUTO_INCREMENT for table `user_account`
 --
 ALTER TABLE `user_account`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- Constraints for dumped tables
@@ -422,7 +449,19 @@ ALTER TABLE `address`
 --
 ALTER TABLE `cart_items`
   ADD CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user_account` (`user_id`),
-  ADD CONSTRAINT `cart_items_ibfk_2` FOREIGN KEY (`cart_item_id`) REFERENCES `contains` (`cart_item_id`);
+  ADD CONSTRAINT `cart_items_ibfk_3` FOREIGN KEY (`case_id`) REFERENCES `cases` (`case_id`),
+  ADD CONSTRAINT `cart_items_ibfk_4` FOREIGN KEY (`keycaps_id`) REFERENCES `keycaps` (`keycaps_id`),
+  ADD CONSTRAINT `cart_items_ibfk_5` FOREIGN KEY (`switch_type`) REFERENCES `switch_type` (`switch_name`),
+  ADD CONSTRAINT `cart_items_ibfk_6` FOREIGN KEY (`case_id`) REFERENCES `cases` (`case_id`),
+  ADD CONSTRAINT `cart_items_ibfk_7` FOREIGN KEY (`case_id`) REFERENCES `cases` (`case_id`);
+
+--
+-- Constraints for table `contains`
+--
+ALTER TABLE `contains`
+  ADD CONSTRAINT `contains_ibfk_1` FOREIGN KEY (`case_id`) REFERENCES `cases` (`case_id`),
+  ADD CONSTRAINT `contains_ibfk_2` FOREIGN KEY (`keycaps_id`) REFERENCES `keycaps` (`keycaps_id`),
+  ADD CONSTRAINT `contains_ibfk_3` FOREIGN KEY (`switch_name`) REFERENCES `switch_type` (`switch_name`);
 
 --
 -- Constraints for table `delivers`

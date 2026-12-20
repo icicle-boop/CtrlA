@@ -149,6 +149,7 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
+                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
             <button type="submit" name="add" value="96" class="addcart">Add to cart</button>
             <button type="submit" name="order" value="96" class="placeorder">Buy now</button>

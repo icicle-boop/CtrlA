@@ -3,6 +3,7 @@
 session_start();
 include('conn.php');
 include('PHP/pages.php');
+include('JS/pages.js');
 
 $uid = (int) $_SESSION['user_id'];
 
