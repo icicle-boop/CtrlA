@@ -1,5 +1,5 @@
 <?php
-session_start();
+/*session_start();
 require_once 'session.php';
 
 $message = $_SESSION['success_message'] ?? '';
@@ -7,7 +7,7 @@ $message = $_SESSION['success_message'] ?? '';
 function success_message($message) {
     return !empty($message) ? "<p class='success-message'>$message</p>" : '';
 }
-
+*/
 ?>
 
 <!DOCTYPE html>
@@ -27,7 +27,6 @@ function success_message($message) {
 
   </head>
   <body>
-    <?= success_message($message);?>
     <div class="header">
       <a href="index.php" style="text-decoration:none">
         <div class="logo">
@@ -53,7 +52,7 @@ function success_message($message) {
         <a href="CtrlA-about.php">About Us</a>
     
         <!-- Cart button -->
-        <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+        <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
             <circle cx="8" cy="21" r="1" />
             <circle cx="19" cy="21" r="1" />

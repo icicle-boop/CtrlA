@@ -5,6 +5,11 @@ include('conn.php');
 include('PHP/pages.php');
 include('JS/pages.js');
 
+if (!isset($_SESSION['user_id'])) {
+        header("Location: index.php");
+        exit;
+    }
+
 $uid = (int) $_SESSION['user_id'];
 
 
