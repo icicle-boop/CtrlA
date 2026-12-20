@@ -252,7 +252,7 @@ CREATE TABLE `user_account` (
   `l_name` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
   `phone` varchar(11) NOT NULL,
-  `password_hash` varchar(50) NOT NULL,
+  `password_hash` varchar(260) NOT NULL,
   `create_date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 

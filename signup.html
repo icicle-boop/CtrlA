@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign-Up</title>
-
+    <title>Sign-Up • Ctrl A</title>
+    <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
     <link rel="stylesheet" href="CSS/signup.css">
 </head>
 <body>
@@ -12,7 +12,16 @@
     <div class="demo-grid">
         <div><span class="lbl"></span>
             <form class="su su--red" action="signup.php" method="post" data-signup aria-labelledby="cb-title">
-            <div class="su-brand"><span class="su-mark"><img src="Icons/person.svg" height="18px"></span>CtrlA</div>
+            <div class="su-brand">
+                <div><span class="su-mark"><img src="Icons/person.svg" height="18px"></span>CtrlA</div>
+                <div class="cancel"><a href="index.html">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 14 4 9l5-5"/>
+                        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
+                    </svg>
+                    Cancel
+                </a></div>
+            </div>
                 <h2 class="su-title" id="cb-title">Sign Up</h2>
                 <p class="su-note"><span class="su-req" aria-hidden="true">*</span> Required field</p>
                 <div class="su-row">
@@ -42,7 +51,7 @@
 
                     <div class="su-field">
                     <div class="su-pw su-fl">
-                        <input class="su-input" id="cb-pw" name="password" type="password" autocomplete="new-password" minlength="8" placeholder=" " required aria-describedby="cb-pw-hint cb-pw-err" data-missing="Create a password." data-bad="Use at least 8 characters.">
+                        <input class="su-input" id="cb-pw" name="password_reg" type="password" autocomplete="new-password" minlength="8" placeholder=" " required aria-describedby="cb-pw-hint cb-pw-err" data-missing="Create a password." data-bad="Use at least 8 characters.">
                         <label for="cb-pw">Password <span class="su-req" aria-hidden="true">*</span></label>
                         <button class="su-eye" type="button" aria-controls="cb-pw" aria-pressed="false" aria-label="Show password" data-pw-toggle hidden>
                         <svg class="su-show" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
