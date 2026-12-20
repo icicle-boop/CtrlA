@@ -23,7 +23,7 @@ endwhile;
 
 if(isset($_POST['place_order'])) {
     $updateQuery = "UPDATE cart_items SET order_is_placed = 1 WHERE user_id = '$uid' AND order_is_placed = 0";
-    $addToOrders = "INSERT INTO orders (cart_item_id, user_id) SELECT cart_item_id, user_id FROM cart_items WHERE user_id = '$uid' AND order_is_placed = 1";
+    $addToOrders = "INSERT INTO orders (cart_item_id, user_id) SELECT cart_item_id, user_id FROM cart_items WHERE user_id = '$uid' AND order_is_placed = 1 AND cart_item_id NOT IN (SELECT cart_item_id FROM orders)";
     mysqli_query($connection, $updateQuery);
     mysqli_query($connection, $addToOrders);  
     header("Location: user_profile.php");
@@ -74,7 +74,7 @@ if(isset($_POST['place_order'])) {
     <a href="CtrlA-about.php">About Us</a>
     
     <!-- Cart button -->
-    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
         <circle cx="8" cy="21" r="1" />
         <circle cx="19" cy="21" r="1" />
