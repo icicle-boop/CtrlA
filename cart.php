@@ -21,6 +21,15 @@ while ($h = $orderResult2->fetch_assoc()):
   $amount += $h['total_amount'];
 endwhile;
 
+if(isset($_POST['place_order'])) {
+    $updateQuery = "UPDATE cart_items SET order_is_placed = 1 WHERE user_id = '$uid' AND order_is_placed = 0";
+    $addToOrders = "INSERT INTO orders (cart_item_id, user_id) SELECT cart_item_id, user_id FROM cart_items WHERE user_id = '$uid' AND order_is_placed = 1";
+    mysqli_query($connection, $updateQuery);
+    mysqli_query($connection, $addToOrders);  
+    header("Location: user_profile.php");
+    exit;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -251,7 +260,9 @@ endwhile;
           </button>
         </div>
         <div align="right" style="padding:0">
-          <button type="submit" class="placeorder">Place order</button>
+         <form method="post" action="">
+          <button type="submit" name="place_order" class="placeorder">Place order</button>
+         </form>       
         </div>
       </div>
     </div>
