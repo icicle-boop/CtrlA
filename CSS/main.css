@@ -428,3 +428,21 @@ display: block;
 .newuser:hover {
     color: #AB3D4F;
 }
+
+/* FOR POPUP */
+#login-error-modal .modal-content,
+#login-error-modal .modal-title {
+    color: #C8102E;
+    font-size: 15px;
+    border-radius: 12px;
+    margin: 0;
+}
+
+#login-error-modal .modal-dialog {
+    margin-top: -35px;
+    max-width: 460px;
+}
+
+#login-error-modal .modal-header {
+    border-bottom: none;
+}

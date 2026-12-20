@@ -1,7 +1,7 @@
 <?php
-require_once 'session.php';
-$loginError = $_SESSION['login_error'] ?? '';
-unset($_SESSION['login_error']);
+  require_once 'session.php';
+  $loginError = $_SESSION['login_error'] ?? '';
+  unset($_SESSION['login_error']);
 ?>
 
 <!DOCTYPE html>
@@ -54,7 +54,7 @@ unset($_SESSION['login_error']);
           </svg>
         </button>
         
-        <!-- Sign-up button -->
+      <!-- Sign-up button -->
       <?php 
         if (isset($_SESSION['user_id'])): ?>
         <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
@@ -71,6 +71,18 @@ unset($_SESSION['login_error']);
       <?php endif; ?>
       </div>
     </div>
+
+    <!-- INCORRECT LOGIN -->
+    <div class="modal fade" tabindex="-1" id="login-error-modal" aria-hidden="true" data-login-error="<?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?>"> >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Incorrect Email or Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <!-- Sign-Up Modal -->
     <div class="modal fade" tabindex="-1" id="signin-modal">
@@ -204,6 +216,8 @@ unset($_SESSION['login_error']);
     </div>
 
     <!--bootstrap js-->
+    <script src="login_err.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>
