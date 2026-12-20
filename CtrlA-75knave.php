@@ -4,34 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>The Jack Series • Ctrl A</title>
+    <title>The Knave Series • Ctrl A</title>
+
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
 
     <!--Boostrap Links-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!--CSS-->
+  
+    <!--css-->
     <link rel="stylesheet" href="CSS/pages.css">
+
   </head>
   <body>
     <div class="header">
-    <a href="index.html" style="text-decoration:none">
+    <a href="index.php" style="text-decoration:none">
     <div class="logo">
         <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
         <h1>Ctrl A</h1>
     </div>
     </a>
     <div class="header-items">
-    <a href="index.html">Home</a>
+    <a href="index.php">Home</a>
     <div class="dropdown">
-        <a href="index.html#collection">Collection ▾</a>
+        <a href="index.php#collection">Collection ▾</a>
         <div class="dropdown-content">
-        <a href="CtrlA-60ace.html">60% Ace</a>
-        <a href="CtrlA-65jack.html">65% Jack</a>
-        <a href="CtrlA-75knave.html">75% Knave</a>
-        <a href="CtrlA-80joker.html">80% Joker</a>
-        <a href="CtrlA-96queen.html">96% Queen</a>
-        <a href="CtrlA-100king.html">100% King</a>
+        <a href="CtrlA-60ace.php">60% Ace</a>
+        <a href="CtrlA-65jack.php">65% Jack</a>
+        <a href="CtrlA-75knave.php">75% Knave</a>
+        <a href="CtrlA-80joker.php">80% Joker</a>
+        <a href="CtrlA-96queen.php">96% Queen</a>
+        <a href="CtrlA-100king.php">100% King</a>
         </div>
     </div>
     <a href="CtrlA-about.html">About Us</a>
@@ -86,15 +88,15 @@
       <div class="imgcon">
         <img src="Images/frame-top.png" class="frame" style="top: 0">
         <img src="Images/frame-bottom.png" class="frame" style="bottom: 0">
-        <img src="Images/65jack_image.jpg" width="100%">
+        <img src="Images/75knave_image.jpg" width="100%">
       </div>
       <div class="details">
-        <h1>The Jack Series by Ctrl <span class="gradient">A</span></h1>
-        <p>65% Keyboard | 68-key Keyboard | Compact Keyboard</p>
-        <h4 id="product-price">₱ 3,299</h4>
+        <h1>The Knave Series by Ctrl <span class="gradient">A</span></h1>
+        <p>75% Keyboard | 84-key Keyboard | Compact Tenkeyless Keyboard</p>
+        <h4 id="product-price">₱ 3,199</h4>
         <p>Keycaps Theme:</p>
-        <form action = "add_to_cart.php" method="post">
-          <input type="hidden" name="case_id" value="65">
+        <form action="add_to_cart.php" method="post">
+          <input type="hidden" name="case_id" value="75">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -137,8 +139,8 @@
                 <span class="plus">+</span>
                 <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
-            <button type="submit" name="add" value="65" class="addcart">Add to cart</button>
-            <button type="submit" name="order" value="65" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="75" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="75" class="placeorder">Buy now</button>
           </div>
         </form>
       </div>
@@ -146,7 +148,7 @@
     
     <div class="container2" align="center">
       <hr width="70%">
-      <p style="font-weight:bold; max-width:20cm">A condensed keyboard layout tailored to your everyday needs, this retains the frequently used function keys and arrow keys. With this, you are sure to hit a royal flush!</p>
+      <p style="font-weight:bold; max-width:20cm">Like your usual laptop keyboard, this layout breathes familiarity—like a gamble sure to win!</p>
       <hr width="70%">
     </div>
     
@@ -199,7 +201,7 @@
       <h2>Specifications</h2>
       <div class="twocol">
         <ul class="bullet">
-          <li>Essentials 68 Key Layout</li>
+          <li>Essentials 84 Key Layout</li>
           <li>Hot-Swappable Sockets</li>
           <li>South-Facing RGB</li>
           <li>Wired & Wireless (BT) Connectivity</li>

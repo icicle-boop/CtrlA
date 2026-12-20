@@ -16,7 +16,7 @@
   </head>
   <body>
     <div class="header">
-      <a href="index.html" style="text-decoration:none">
+      <a href="index.php" style="text-decoration:none">
         <div class="logo">
           <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
           <h1>Ctrl A</h1>
@@ -24,16 +24,16 @@
       </a>
       <div class="header-items">
 
-        <a href="index.html">Home</a>
+        <a href="index.php">Home</a>
         <div class="dropdown">
           <a href="#collection">Collection ▾</a>
           <div class="dropdown-content">
-            <a href="CtrlA-60ace.html">60% Ace</a>
-            <a href="CtrlA-65jack.html">65% Jack</a>
-            <a href="CtrlA-75knave.html">75% Knave</a>
-            <a href="CtrlA-80joker.html">80% Joker</a>
-            <a href="CtrlA-96queen.html">96% Queen</a>
-            <a href="CtrlA-100king.html">100% King</a>
+            <a href="CtrlA-60ace.php">60% Ace</a>
+            <a href="CtrlA-65jack.php">65% Jack</a>
+            <a href="CtrlA-75knave.php">75% Knave</a>
+            <a href="CtrlA-80joker.php">80% Joker</a>
+            <a href="CtrlA-96queen.php">96% Queen</a>
+            <a href="CtrlA-100king.php">100% King</a>
           </div>
         </div>
 

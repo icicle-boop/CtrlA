@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>The Ace Series • Ctrl A</title>
-
+    <title>The King Series • Ctrl A</title>
+    
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
 
     <!--Boostrap Links-->
@@ -17,23 +17,23 @@
   </head>
   <body>
     <div class="header">
-    <a href="index.html" style="text-decoration:none">
+    <a href="index.php" style="text-decoration:none">
     <div class="logo">
         <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
         <h1>Ctrl A</h1>
     </div>
     </a>
     <div class="header-items">
-    <a href="index.html">Home</a>
+    <a href="index.php">Home</a>
     <div class="dropdown">
-        <a href="index.html#collection">Collection ▾</a>
+        <a href="index.php#collection">Collection ▾</a>
         <div class="dropdown-content">
-        <a href="CtrlA-60ace.html">60% Ace</a>
-        <a href="CtrlA-65jack.html">65% Jack</a>
-        <a href="CtrlA-75knave.html">75% Knave</a>
-        <a href="CtrlA-80joker.html">80% Joker</a>
-        <a href="CtrlA-96queen.html">96% Queen</a>
-        <a href="CtrlA-100king.html">100% King</a>
+        <a href="CtrlA-60ace.php">60% Ace</a>
+        <a href="CtrlA-65jack.php">65% Jack</a>
+        <a href="CtrlA-75knave.php">75% Knave</a>
+        <a href="CtrlA-80joker.php">80% Joker</a>
+        <a href="CtrlA-96queen.php">96% Queen</a>
+        <a href="CtrlA-100king.php">100% King</a>
         </div>
     </div>
     <a href="CtrlA-about.html">About Us</a>
@@ -88,15 +88,15 @@
       <div class="imgcon">
         <img src="Images/frame-top.png" class="frame" style="top: 0">
         <img src="Images/frame-bottom.png" class="frame" style="bottom: 0">
-        <img src="Images/60ace_image.jpg" width="100%">
+        <img src="Images/100king_image.jpg" width="100%">
       </div>
       <div class="details">
-        <h1>The Ace Series by Ctrl <span class="gradient">A</span></h1>
-        <p>60% Keyboard | 61-key Keyboard | Mini Keyboard</p>
-        <h4 id="product-price">₱ 2,899</h4>
+        <h1>The King Series by Ctrl <span class="gradient">A</span></h1>
+        <p>100% Keyboard | 104-key Keyboard | Full Sized Keyboard</p>
+        <h4 id="product-price">₱ 3,099</h4>
         <p>Keycaps Theme:</p>
-        <form action = "add_to_cart.php" method="post">
-          <input type="hidden" name="case_id" value="60">
+        <form action="add_to_cart.php" method="post">
+          <input type="hidden" name="case_id" value="100">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -139,8 +139,8 @@
                 <span class="plus">+</span>
                 <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
-            <button type="submit" name="add" value="60" class="addcart">Add to cart</button>
-            <button type="submit" name="order" value="60" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="100" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="100" class="placeorder">Buy now</button>
           </div>
         </form>
       </div>
@@ -148,7 +148,7 @@
     
     <div class="container2" align="center">
       <hr width="70%">
-      <p style="font-weight:bold; max-width:20cm">The most compact of all, this keyboard optimizes your typing experience by removing the most underused keys. Typing is more convenient than ever—as easy as stacking a deck of cards!</p>
+      <p style="font-weight:bold; max-width:20cm">The complete, the famous, the jack of all trades! This keyboard features a full-sized layout, where you can do everything without the worry of leaving anything behind.</p>
       <hr width="70%">
     </div>
     

@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>The Joker Series • Ctrl A</title>
-
+    <title>The Queen Series • Ctrl A</title>
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
-    
+
     <!--Boostrap Links-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -17,23 +16,23 @@
   </head>
   <body>
     <div class="header">
-    <a href="index.html" style="text-decoration:none">
+    <a href="index.php" style="text-decoration:none">
     <div class="logo">
         <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
         <h1>Ctrl A</h1>
     </div>
     </a>
     <div class="header-items">
-    <a href="index.html">Home</a>
+    <a href="index.php">Home</a>
     <div class="dropdown">
-        <a href="index.html#collection">Collection ▾</a>
+        <a href="index.php#collection">Collection ▾</a>
         <div class="dropdown-content">
-        <a href="CtrlA-60ace.html">60% Ace</a>
-        <a href="CtrlA-65jack.html">65% Jack</a>
-        <a href="CtrlA-75knave.html">75% Knave</a>
-        <a href="CtrlA-80joker.html">80% Joker</a>
-        <a href="CtrlA-96queen.html">96% Queen</a>
-        <a href="CtrlA-100king.html">100% King</a>
+        <a href="CtrlA-60ace.php">60% Ace</a>
+        <a href="CtrlA-65jack.php">65% Jack</a>
+        <a href="CtrlA-75knave.php">75% Knave</a>
+        <a href="CtrlA-80joker.php">80% Joker</a>
+        <a href="CtrlA-96queen.php">96% Queen</a>
+        <a href="CtrlA-100king.php">100% King</a>
         </div>
     </div>
     <a href="CtrlA-about.html">About Us</a>
@@ -46,7 +45,7 @@
         <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
       </svg>
     </button>
-
+    
     <!-- Sign-up button -->
     <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
       <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
@@ -55,7 +54,7 @@
     </button>
     </div>
     </div>
-    
+
     <!-- Sign-Up Modal -->
     <div class="modal fade" tabindex="-1" id="signin-modal">
       <div class="modal-dialog">
@@ -83,20 +82,20 @@
       </div>
     </div>
     <!-- Sign-Up Modal END -->
-     
+    
     <div class="container1">
       <div class="imgcon">
         <img src="Images/frame-top.png" class="frame" style="top: 0">
         <img src="Images/frame-bottom.png" class="frame" style="bottom: 0">
-        <img src="Images/80joker_image.jpg" width="100%">
+        <img src="Images/96queen_image.jpg" width="100%">
       </div>
       <div class="details">
-        <h1>The Joker Series by Ctrl <span class="gradient">A</span></h1>
-        <p>80% Keyboard | 87-key Keyboard | Tenkeyless Keyboard</p>
-        <h4 id="product-price">₱ 3,499</h4>
+        <h1>The Queen Series by Ctrl <span class="gradient">A</span></h1>
+        <p>96% Keyboard | 100-key Keyboard | Compact Full Sized Keyboard</p>
+        <h4 id="product-price">₱ 3,399</h4>
         <p>Keycaps Theme:</p>
         <form action="add_to_cart.php" method="post">
-          <input type="hidden" name="case_id" value="80">
+          <input type="hidden" name="case_id" value="96">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -137,10 +136,10 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
-                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
-            <button type="submit" name="add" value="80" class="addcart">Add to cart</button>
-            <button type="submit" name="order" value="80" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="96" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="96" class="placeorder">Buy now</button>
+                <input type="hidden" name="quantity" value="1" id="quantity">
           </div>
         </form>
       </div>
@@ -148,7 +147,7 @@
     
     <div class="container2" align="center">
       <hr width="70%">
-      <p style="font-weight:bold; max-width:20cm">The cards have been shuffled and this keyboard is closer to being in your grasp! This layout features a compact design with almost full functionality, which is perfect for smaller spaces.</p>
+      <p style="font-weight:bold; max-width:20cm">Almost full-sized, this layout caters to all your necessities while still being considerate of compactness. This is your wild card waiting to be pulled!</p>
       <hr width="70%">
     </div>
     
@@ -201,7 +200,7 @@
       <h2>Specifications</h2>
       <div class="twocol">
         <ul class="bullet">
-          <li>Essentials 87 Key Layout</li>
+          <li>Essentials 100 Key Layout</li>
           <li>Hot-Swappable Sockets</li>
           <li>South-Facing RGB</li>
           <li>Wired & Wireless (BT) Connectivity</li>
