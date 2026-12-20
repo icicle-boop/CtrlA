@@ -50,9 +50,13 @@ if (isset($_POST['login'])) {
             $_SESSION['name'] = $user['f_name'];
             $_SESSION['email'] = $user['email'];
 
-            //if ($user['role'] === 'admin') {} *add when meron nang roles
-            header("Location: user_profile.php");
-            exit;
+            if ($user['admin']) {
+                header("Location: merchant-dashboard.html");
+                exit;
+            } else {
+                header("Location: user_profile.php");
+                exit;
+            }
         }
     }
 
