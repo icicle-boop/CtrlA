@@ -115,6 +115,13 @@ button {
     width: 120px;
 }
 
+.header-items a.signup-btn {
+    width: 40px;                
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .header-items a:hover {
     border-bottom: 3px solid white;
     transition: 0.3s;

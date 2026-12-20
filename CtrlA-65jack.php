@@ -1,10 +1,14 @@
+<?php
+  require_once 'session.php';
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>The Queen Series • Ctrl A</title>
+    <title>The Jack Series • Ctrl A</title>
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
 
     <!--Boostrap Links-->
@@ -12,7 +16,6 @@
 
     <!--CSS-->
     <link rel="stylesheet" href="CSS/pages.css">
-
   </head>
   <body>
     <div class="header">
@@ -47,11 +50,20 @@
     </button>
     
     <!-- Sign-up button -->
-    <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
-      <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
-        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-      </svg>
-    </button>
+      <?php 
+        if (isset($_SESSION['user_id'])): ?>
+        <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+      <?php else: ?>
+        <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </button>
+      <?php endif; ?>
     </div>
     </div>
 
@@ -75,27 +87,27 @@
                 <label for="floatingPassword">Password</label>
               </div>
               <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit">Log-in</button>
-              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
             </form>
           </div>
         </div>
       </div>
     </div>
     <!-- Sign-Up Modal END -->
-    
+     
     <div class="container1">
       <div class="imgcon">
         <img src="Images/frame-top.png" class="frame" style="top: 0">
         <img src="Images/frame-bottom.png" class="frame" style="bottom: 0">
-        <img src="Images/96queen_image.jpg" width="100%">
+        <img src="Images/65jack_image.jpg" width="100%">
       </div>
       <div class="details">
-        <h1>The Queen Series by Ctrl <span class="gradient">A</span></h1>
-        <p>96% Keyboard | 100-key Keyboard | Compact Full Sized Keyboard</p>
+        <h1>The Jack Series by Ctrl <span class="gradient">A</span></h1>
+        <p>65% Keyboard | 68-key Keyboard | Compact Keyboard</p>
         <h4 id="product-price">₱ 0</h4>
         <p>Keycaps Theme:</p>
-        <form action="add_to_cart.php" method="post">
-          <input type="hidden" name="case_id" value="96">
+        <form action = "add_to_cart.php" method="post" >
+          <input type="hidden" name="case_id" value="65">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -137,8 +149,8 @@
                 <span class="num">1</span>
                 <span class="plus">+</span>
             </div>
-            <button type="submit" name="add" value="96" class="addcart">Add to cart</button>
-            <button type="submit" name="order" value="96" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="65" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="65" class="placeorder">Buy now</button>
           </div>
         </form>
       </div>
@@ -146,7 +158,7 @@
     
     <div class="container2" align="center">
       <hr width="70%">
-      <p style="font-weight:bold; max-width:20cm">Almost full-sized, this layout caters to all your necessities while still being considerate of compactness. This is your wild card waiting to be pulled!</p>
+      <p style="font-weight:bold; max-width:20cm">A condensed keyboard layout tailored to your everyday needs, this retains the frequently used function keys and arrow keys. With this, you are sure to hit a royal flush!</p>
       <hr width="70%">
     </div>
     
@@ -199,7 +211,7 @@
       <h2>Specifications</h2>
       <div class="twocol">
         <ul class="bullet">
-          <li>Essentials 100 Key Layout</li>
+          <li>Essentials 68 Key Layout</li>
           <li>Hot-Swappable Sockets</li>
           <li>South-Facing RGB</li>
           <li>Wired & Wireless (BT) Connectivity</li>

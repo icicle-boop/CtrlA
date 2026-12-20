@@ -1,13 +1,17 @@
+<?php
+  require_once 'session.php';
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <title>The Ace Series • Ctrl A</title>
+    <title>The Joker Series • Ctrl A</title>
 
     <link rel="icon" type="image/x-icon" href="Icons/favicon.svg">
-
+    
     <!--Boostrap Links-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -46,16 +50,25 @@
         <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
       </svg>
     </button>
-    
-    <!-- Sign-up button -->
-    <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
-      <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
-        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-      </svg>
-    </button>
-    </div>
-    </div>
 
+    <!-- Sign-up button -->
+      <?php 
+        if (isset($_SESSION['user_id'])): ?>
+        <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+      <?php else: ?>
+        <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </button>
+      <?php endif; ?>
+    </div>
+    </div>
+    
     <!-- Sign-Up Modal -->
     <div class="modal fade" tabindex="-1" id="signin-modal">
       <div class="modal-dialog">
@@ -76,7 +89,7 @@
                 <label for="floatingPassword">Password</label>
               </div>
               <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit">Log-in</button>
-              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
             </form>
           </div>
         </div>
@@ -88,15 +101,15 @@
       <div class="imgcon">
         <img src="Images/frame-top.png" class="frame" style="top: 0">
         <img src="Images/frame-bottom.png" class="frame" style="bottom: 0">
-        <img src="Images/60ace_image.jpg" width="100%">
+        <img src="Images/80joker_image.jpg" width="100%">
       </div>
       <div class="details">
-        <h1>The Ace Series by Ctrl <span class="gradient">A</span></h1>
-        <p>60% Keyboard | 61-key Keyboard | Mini Keyboard</p>
-        <h4 id="product-price">₱ 2,899</h4>
+        <h1>The Joker Series by Ctrl <span class="gradient">A</span></h1>
+        <p>80% Keyboard | 87-key Keyboard | Tenkeyless Keyboard</p>
+        <h4 id="product-price">₱ 0</h4>
         <p>Keycaps Theme:</p>
-        <form action = "add_to_cart.php" method="post">
-          <input type="hidden" name="case_id" value="60">
+        <form action="add_to_cart.php" method="post">
+          <input type="hidden" name="case_id" value="80">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -137,10 +150,9 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
-                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
-            <button type="submit" name="add" value="60" class="addcart">Add to cart</button>
-            <button type="submit" name="order" value="60" class="placeorder">Buy now</button>
+            <button type="submit" name="add" value="80" class="addcart">Add to cart</button>
+            <button type="submit" name="order" value="80" class="placeorder">Buy now</button>
           </div>
         </form>
       </div>
@@ -148,7 +160,7 @@
     
     <div class="container2" align="center">
       <hr width="70%">
-      <p style="font-weight:bold; max-width:20cm">The most compact of all, this keyboard optimizes your typing experience by removing the most underused keys. Typing is more convenient than ever—as easy as stacking a deck of cards!</p>
+      <p style="font-weight:bold; max-width:20cm">The cards have been shuffled and this keyboard is closer to being in your grasp! This layout features a compact design with almost full functionality, which is perfect for smaller spaces.</p>
       <hr width="70%">
     </div>
     
@@ -201,7 +213,7 @@
       <h2>Specifications</h2>
       <div class="twocol">
         <ul class="bullet">
-          <li>Essentials 61 Key Layout</li>
+          <li>Essentials 87 Key Layout</li>
           <li>Hot-Swappable Sockets</li>
           <li>South-Facing RGB</li>
           <li>Wired & Wireless (BT) Connectivity</li>
