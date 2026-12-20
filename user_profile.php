@@ -113,7 +113,10 @@ include('conn.php');
         </svg>
         Address
       </button>
+
+      <!--LOGOUT NANDITO BEH @VIT-->
       <button type="button" onclick="window.location.href='logout.php';">Log out</button>
+    
     </nav></div>
     <div class="side-bottom">
       <img src="Icons/allsuits.svg" style="max-height:25px";> <br>
