@@ -91,9 +91,10 @@
       <div class="details">
         <h1>The Jack Series by Ctrl <span class="gradient">A</span></h1>
         <p>65% Keyboard | 68-key Keyboard | Compact Keyboard</p>
-        <h4>₱ 3,299 – ₱ 5,100</h4>
+        <h4>₱ 3,299</h4>
         <p>Keycaps Theme:</p>
-        <form action = "add_to_cart.php" method="post" >
+        <form action = "add_to_cart.php" method="post">
+          <input type="hidden" name="case_id" value="65">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -134,6 +135,7 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
+                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
             <button type="submit" name="add" value="65" class="addcart">Add to cart</button>
             <button type="submit" name="order" value="65" class="placeorder">Buy now</button>

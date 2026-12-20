@@ -93,9 +93,10 @@
       <div class="details">
         <h1>The King Series by Ctrl <span class="gradient">A</span></h1>
         <p>100% Keyboard | 104-key Keyboard | Full Sized Keyboard</p>
-        <h4>₱ 2,799 – ₱ 5,299</h4>
+        <h4>₱ 3,099</h4>
         <p>Keycaps Theme:</p>
         <form action="add_to_cart.php" method="post">
+          <input type="hidden" name="case_id" value="100">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
             <label for="heart">Heart</label>
@@ -136,6 +137,7 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
+                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
             <button type="submit" name="add" value="100" class="addcart">Add to cart</button>
             <button type="submit" name="order" value="100" class="placeorder">Buy now</button>

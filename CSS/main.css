@@ -23,47 +23,47 @@ body {
 }
 
 h1 {
-font-size: 2.5em;
-font-family: Iowan Old Style, Baskerville, serif;
-line-height: 1;
-letter-spacing: -0.05em;
-margin-bottom: -5px;
-font-weight: bold; 
-line-height: normal;
+    font-size: 2.5em;
+    font-family: Iowan Old Style, Baskerville, serif;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    margin-bottom: -5px;
+    font-weight: bold; 
+    line-height: normal;
 }
 
 h2 {
-font-size: 2em;
-text-transform: uppercase;
-font-family: Iowan Old Style, Baskerville, serif;
-margin: 5px;
-color: var(--red);
-text-align: center;
-letter-spacing: -0.05em;
-font-weight: bold; 
-line-height: normal;
+    font-size: 2em;
+    text-transform: uppercase;
+    font-family: Iowan Old Style, Baskerville, serif;
+    margin: 5px;
+    color: var(--red);
+    text-align: center;
+    letter-spacing: -0.05em;
+    font-weight: bold; 
+    line-height: normal;
 }
 
 div {
-padding: 30px;
+    padding: 30px;
 }
 
 img {
--webkit-user-drag: none;
-vertical-align: baseline;
+    -webkit-user-drag: none;
+    vertical-align: baseline;
 }
 
 span {
-font: inherit;
+    font: inherit;
 }
 
 .serif {
-font-family: Iowan Old Style, Baskerville, serif;
-font-size: 1.1em;
+    font-family: Iowan Old Style, Baskerville, serif;
+    font-size: 1.1em;
 }
 
 .logo {
-padding: 15px;
+    padding: 15px;
 }
 
 .header {
@@ -162,21 +162,21 @@ padding: 15px;
 /*end for sign up popup*/
 
 .logo {
-display: flex;
-align-items: center;
-gap: 10px;
-padding-left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 20px;
 }
 
 .logo img {
-height: 30px;
-vertical-align: middle;
+    height: 30px;
+    vertical-align: middle;
 }
 
 .logo h1 {
-font-size: 30px;
-margin: 0;
-line-height: 1;
+    font-size: 30px;
+    margin: 0;
+    line-height: 1;
 }
 
 .collection {
