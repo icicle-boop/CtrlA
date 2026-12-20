@@ -16,7 +16,6 @@ if (isset($_POST['add'])) {
 
         if ($count > 0) {
             $_SESSION['register_error'] = 'Email is already registered!';
-            $_SESSION['active_form'] = 'register';
         }
         else {
             $insert = mysqli_query($connection,"INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
