@@ -180,17 +180,126 @@ line-height: 1;
 }
 
 .collection {
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 15px;
-padding: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    margin: 5%;
 }
 
-.collection img {
-width: 15%;
-min-width: 150px;
-border-radius: 3%;
+.w3-container.w3-center.w3-animate-zoom {
+    display: grid;
+    grid-template-columns: repeat(3, 225px);
+    grid-auto-rows: 315px;
+
+    justify-content: center;
+    align-content: start;
+    align-items: center;
+
+    margin-top: 80px;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.collection a {
+    display: block;
+    width: 225px;
+    height: 315px;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+.flip-card {
+    position: relative;
+    width: 225px;
+    height: 315px;
+    perspective: 1200px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.flip-card-inner {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    transition: transform 0.8s ease;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-card-front {
+    transform: rotateY(0deg);
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front img,
+.flip-card-back img {
+    display: block;
+    width: 100%;
+    height: 89%;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border-radius: 10px;
+}
+
+@media screen and (max-width: 800px) {
+    .w3-container.w3-center.w3-animate-zoom {
+        grid-template-columns: repeat(2, 200px);
+        grid-auto-rows: 280px;
+        column-gap: 20px;
+        row-gap: 20px;
+    }
+
+    .collection a,
+    .flip-card {
+        width: 200px;
+        height: 280px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .w3-container.w3-center.w3-animate-zoom {
+        grid-template-columns: 180px;
+        grid-auto-rows: 252px;
+    }
+
+    .collection a,
+    .flip-card {
+        width: 180px;
+        height: 252px;
+    }
 }
 
 .footer {
@@ -218,19 +327,9 @@ background-clip: padding-box;
 -webkit-text-fill-color: transparent;
 }
 
-.collection {
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 15px;
-padding: 0;
-margin: 5%;
-}
-
 .collection img {
-width: 15%;
-min-width: 150px;
-border-radius: 3%;
+    width: 5%;
+    min-width: 200px;
 }
 
 .row1,
@@ -249,7 +348,6 @@ width: 100%;
 height: 100vh;
 overflow: hidden;
 padding: 0;
-/* Removes the unwanted div padding */
 }
 
 .over-img {
@@ -269,56 +367,6 @@ color: white;
 font-family: 'Iowan Old Style', Baskerville, serif;
 font-size: 1.5em;
 line-height: 1.4;
-}
-
-.flip-card {
-width: 20%;
-aspect-ratio: 2 / 3;
-background-color: transparent;
-margin: 25px;
-perspective: 1000px;
-display: inline-block;
-vertical-align: top;
-margin: 0;
-}
-
-.flip-card-inner {
-position: relative;
-width: 100%;
-height: 100%;
-text-align: center;
-transition: transform 0.8s ease;
-transform-style: preserve-3d;
-transform-origin: center center;
-border-radius: 10px;
-}
-
-.flip-card:hover .flip-card-inner {
-transform: rotateY(180deg);
-}
-
-.flip-card-front,
-.flip-card-back {
-position: absolute;
-width: 100%;
-height: 100%;
-border-radius: 10px;
--webkit-backface-visibility: hidden;
-backface-visibility: hidden;
-overflow: hidden;
-}
-
-.flip-card-front img,
-.flip-card-back img {
-width: 100%;
-height: 100%;
-object-fit: cover;
--webkit-user-drag: none;
-user-select: none;
-}
-
-.flip-card-back {
-transform: rotateY(180deg);
 }
 
 .dropdown {
