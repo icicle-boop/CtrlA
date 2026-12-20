@@ -174,10 +174,10 @@ $cartRows = $connection->query("SELECT cart_item_id, user_id, quantity, order_da
         <div id="orders-table">
           <?php if ($orderCount > 0): ?>
               <table class="tbl">
-                <tr><th>Order #</th><th>User ID</th><th>Date</th><th>Qty</th><th>Total</th></tr>
+                <tr><th>Reference #</th><th>User ID</th><th>Date</th><th>Qty</th><th>Total</th></tr>
                 <?php while ($o = $orderRows->fetch_assoc()): ?>
                   <tr>
-                    <td>#<?= htmlspecialchars($o['order_id']) ?></td>
+                    <td style="text-align:center">#<?= htmlspecialchars($o['order_id']) ?></td>
                     <?php $cartDetails = $cartRows->fetch_assoc() ?>
                     <td><?= htmlspecialchars($cartDetails['user_id']) ?></td>
                     <td><?= htmlspecialchars($cartDetails['order_date']) ?></td>

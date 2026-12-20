@@ -16,6 +16,11 @@ $orderResult2 = mysqli_query($connection, $orderQuery);
 $orderRows = mysqli_num_rows($orderResult);
 
 $amount = 0;
+$userQuery = "SELECT * FROM user_account WHERE user_id = '$uid'";
+$user = mysqli_query($connection, $userQuery)->fetch_assoc();
+
+$name = htmlspecialchars($user['f_name']) . ' ' . htmlspecialchars($user['l_name']);
+$num = htmlspecialchars($user['phone']);
 
 while ($h = $orderResult2->fetch_assoc()): 
   $amount += $h['total_amount'];
@@ -173,7 +178,7 @@ if(isset($_POST['place_order'])) {
           </a>
         </div>
         <div class="block">
-          <span id="name">Name</span> <span id="phonenum">(+63) 999 999 9999</span><br>
+          <span id="name"><?= $name ?></span> <span id="phonenum"><?= $num?></span><br>
           <span id="address">Address</span><br>
           <span id="address">Barangay, City, Province, Postal Code</span><br>
         </div>
