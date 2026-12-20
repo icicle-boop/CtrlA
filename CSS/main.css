@@ -168,6 +168,14 @@ span {
 .m-text { 
     color: #C8102E; 
 }
+
+.header-items a.signup-btn {
+    width: 40px;                
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /*end for sign up popup*/
 
 .logo {

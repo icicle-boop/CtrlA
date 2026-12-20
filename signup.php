@@ -49,9 +49,10 @@ if (isset($_POST['login'])) {
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['name'] = $user['f_name'];
             $_SESSION['email'] = $user['email'];
+            $_SESSION['admin']   = (int) $user['admin'];
 
             if ($user['admin']) {
-                header("Location: merchant-dashboard.html");
+                header("Location: merchant-dashboard.php");
                 exit;
             } else {
                 header("Location: user_profile.php");

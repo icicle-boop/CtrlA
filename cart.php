@@ -106,7 +106,7 @@ if ($result->num_rows > 0) {
                 <label for="floatingPassword">Password</label>
               </div>
               <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" type="submit">Log-in</button>
-              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
               <hr class="my-4">
               <p>Or use a third-party</p>
               <button class="w-100 py-2 mb-2 btn btn-outline-secondary rounded-3 m-btn2" type="button">

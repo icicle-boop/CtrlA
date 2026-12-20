@@ -1,3 +1,7 @@
+<?php
+  require_once 'session.php';
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -48,11 +52,20 @@
     </button>
 
     <!-- Sign-up button -->
-    <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
-      <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
-        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-      </svg>
-    </button>
+      <?php 
+        if (isset($_SESSION['user_id'])): ?>
+        <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+      <?php else: ?>
+        <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </button>
+      <?php endif; ?>
     </div>
     </div>
     
@@ -76,7 +89,7 @@
                 <label for="floatingPassword">Password</label>
               </div>
               <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit">Log-in</button>
-              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
             </form>
           </div>
         </div>
@@ -93,7 +106,7 @@
       <div class="details">
         <h1>The Joker Series by Ctrl <span class="gradient">A</span></h1>
         <p>80% Keyboard | 87-key Keyboard | Tenkeyless Keyboard</p>
-        <h4 id="product-price">₱ 3,499</h4>
+        <h4 id="product-price">₱ 0</h4>
         <p>Keycaps Theme:</p>
         <form action="add_to_cart.php" method="post">
           <input type="hidden" name="case_id" value="80">
@@ -137,7 +150,6 @@
                 <span class="minus">–</span>
                 <span class="num">1</span>
                 <span class="plus">+</span>
-                <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
             <button type="submit" name="add" value="80" class="addcart">Add to cart</button>
             <button type="submit" name="order" value="80" class="placeorder">Buy now</button>

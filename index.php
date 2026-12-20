@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once 'session.php';
 
 $message = $_SESSION['success_message'] ?? '';
 
@@ -49,7 +50,7 @@ function success_message($message) {
           </div>
         </div>
 
-        <a href="CtrlA-about.html">About Us</a>
+        <a href="CtrlA-about.php">About Us</a>
     
         <!-- Cart button -->
         <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
@@ -61,11 +62,20 @@ function success_message($message) {
         </button>
         
         <!-- Sign-up button -->
+      <?php 
+        if (isset($_SESSION['user_id'])): ?>
+        <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+      <?php else: ?>
         <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
           <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
             <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
           </svg>
         </button>
+      <?php endif; ?>
       </div>
     </div>
 
@@ -89,7 +99,7 @@ function success_message($message) {
                 <label for="floatingPassword">Password</label>
               </div>
               <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit">Log-in</button>
-              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
             </form> 
           </div>
         </div>
@@ -110,7 +120,7 @@ function success_message($message) {
     <h2 style="color:white; margin-bottom: -150px" id="collection">Our Special Collection</h2>
     <div class="collection" style="margin-left: 0px">
       <div class="w3-container w3-center w3-animate-zoom">
-        <a href="CtrlA-60ace.html">
+        <a href="CtrlA-60ace.php">
           <div class="flip-card">
             <div class="flip-card-inner">
               <div class="flip-card-front">
@@ -122,7 +132,7 @@ function success_message($message) {
             </div>
           </div>
         </a>
-        <a href="CtrlA-65jack.html">
+        <a href="CtrlA-65jack.php">
           <div class="flip-card">
             <div class="flip-card-inner">
               <div class="flip-card-front">
@@ -134,7 +144,7 @@ function success_message($message) {
             </div>
           </div>
         </a>
-        <a href="CtrlA-75knave.html">
+        <a href="CtrlA-75knave.php">
           <div class="flip-card">
             <div class="flip-card-inner">
               <div class="flip-card-front">
@@ -146,7 +156,7 @@ function success_message($message) {
             </div>
           </div>
         </a>
-        <a href="CtrlA-80joker.html">
+        <a href="CtrlA-80joker.php">
           <div class="flip-card">
             <div class="flip-card-inner">
               <div class="flip-card-front">
@@ -158,7 +168,7 @@ function success_message($message) {
             </div>
           </div>
         </a>
-        <a href="CtrlA-96queen.html">
+        <a href="CtrlA-96queen.php">
           <div class="flip-card">
             <div class="flip-card-inner">
               <div class="flip-card-front">
@@ -170,7 +180,7 @@ function success_message($message) {
             </div>
           </div>
         </a>
-        <a href="CtrlA-100king.html">
+        <a href="CtrlA-100king.php">
           <div class="flip-card">
             <div class="flip-card-inner">
               <div class="flip-card-front">
