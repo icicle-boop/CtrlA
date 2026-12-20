@@ -50,6 +50,7 @@ if (isset($_POST['login'])) {
             $_SESSION['name'] = $user['f_name'];
             $_SESSION['email'] = $user['email'];
             $_SESSION['admin']   = (int) $user['admin'];
+            unset($_SESSION['login_error'], $_SESSION['active_form']);
 
             if ($user['admin']) {
                 header("Location: merchant-dashboard.php");
@@ -63,7 +64,8 @@ if (isset($_POST['login'])) {
 
     $_SESSION['login_error'] = 'Incorrect email or password';
     $_SESSION['active_form'] = 'login';
-    echo 'wrong!';
+    
+    header("Location: index.php");
     exit;
 }
 
