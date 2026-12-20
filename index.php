@@ -1,13 +1,7 @@
 <?php
-/*session_start();
 require_once 'session.php';
-
-$message = $_SESSION['success_message'] ?? '';
-
-function success_message($message) {
-    return !empty($message) ? "<p class='success-message'>$message</p>" : '';
-}
-*/
+$loginError = $_SESSION['login_error'] ?? '';
+unset($_SESSION['login_error']);
 ?>
 
 <!DOCTYPE html>
