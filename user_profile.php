@@ -21,9 +21,9 @@ include('conn.php');
         return htmlspecialchars((string) $v, ENT_QUOTES);
     }
     $initials = strtoupper(substr($u['f_name'], 0, 1) . substr($u['l_name'], 0, 1));
-    $orderRows = $connection->query("SELECT order_id, cart_item_id FROM orders WHERE user_id = $uid ORDER BY order_id DESC");    
+    $orderRows = $connection->query("SELECT order_id, cart_item_id FROM orders WHERE user_id = $uid");    
     $addrRows  = $connection->query("SELECT recipient_name, is_default, phone, street, barangay, city, province, postal_code FROM address WHERE user_id = $uid");
-
+    $cartRows = $connection->query("SELECT cart_item_id, quantity, order_date, total_amount FROM cart_items WHERE user_id = $uid AND order_is_placed = 1");
 ?>
 
 <!DOCTYPE html>
@@ -173,16 +173,17 @@ include('conn.php');
         <div class="card">
           <div class="card-header">Order history</div>
           <div class="card-body">
-            <?php if ($orderRows && $orderRows->num_rows > 0): ?>
+            <?php if ($orderRows->num_rows > 0): ?>
               <table class="tbl">
                 <tr><th>Order #</th><th>Date</th><th>Qty</th><th>Total</th><th>Status</th></tr>
                 <?php while ($o = $orderRows->fetch_assoc()): ?>
                   <tr>
-                    <td>#<?= (int) $o['order_id'] ?></td>
-                    <td><?= e($o['order_date']) ?></td>
-                    <td><?= (int) $o['quantity'] ?></td>
-                    <td>₱<?= number_format($o['total_amount']) ?></td>
-                    <td><?= e($o['status']) ?></td>
+                    <td>#<?= htmlspecialchars($o['order_id']) ?></td>
+                    <?php $cartDetails = $cartRows->fetch_assoc() ?>
+                    <td><?= htmlspecialchars($cartDetails['order_date']) ?></td>
+                    <td><?= (int) htmlspecialchars($cartDetails['quantity']) ?></td>
+                    <td>₱<?= number_format($cartDetails['total_amount']) ?></td>
+                    <td>Order Placed</td>                   
                   </tr>
                 <?php endwhile; ?>
               </table>

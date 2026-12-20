@@ -45,6 +45,9 @@ if (isset($_POST['add'])) {
 
 if (isset($_POST['order'])) {
         $case_id = (string) $_POST['order'];
+        $theme = $_POST['theme'];
+        $profile = $_POST['profile'];   
+        $switch = $_POST['switch'];
         $quantity = (int) $_POST['quantity'];
 
         $check_keycap_id = "select * from keycaps where theme = '$theme' && profile = '$profile';";
