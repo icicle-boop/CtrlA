@@ -1,80 +1,64 @@
 <?php
-
+    require_once 'session.php';
+    if (empty($_SESSION['admin'])) { header("Location: index.php"); exit; }   // admins only
 
     $host = "localhost";
     $username = "root";
     $password = "";
     $database_name = "if0_43610801_ctrl_a";
 
-
     $conn = mysqli_connect($host, $username, $password, $database_name);
-    $conn->set_chartset("utf8");
-
+    if (!$conn) {
+        die("Connection failed: " . mysqli_connect_error());
+    }
+    $conn->set_charset("utf8mb4");
 
     $tables = array();
-    $sql = "SHOW TABLES";
-    $result = mysqli_query($conn, $sql);
-
+    $result = mysqli_query($conn, "SHOW TABLES");
     while ($row = mysqli_fetch_row($result)) {
         $tables[] = $row[0];
     }
 
-    $sqlScript = "";
-    foreach ($tables as $table) {
+    $sqlScript  = "SET FOREIGN_KEY_CHECKS=0;\n\n";
 
-        $query = "SHOW CREATE TABLE $table";
-        $result = mysqli_query($conn, $query);
+    foreach ($tables as $table) {
+        $result = mysqli_query($conn, "SHOW CREATE TABLE `$table`");
         $row = mysqli_fetch_row($result);
 
-        $sqlScript .= "\n\n" . $row[1] . ';\n\n';
+        $sqlScript .= "DROP TABLE IF EXISTS `$table`;\n";
+        $sqlScript .= $row[1] . ";\n\n";
 
-        $query = "SELECT * FROM $table";
-        $result = mysqli_query($conn, $query);
-
+        $result = mysqli_query($conn, "SELECT * FROM `$table`");
         $columnCount = mysqli_num_fields($result);
 
-        for ($i = 0; $i < $columnCount; $i ++) {
-            while ($row = mysqli_fetch_row($result)) {
-                $sqlScript .= "INSERT INTO $table VALUES(";
-                for ($j = 0; $j < $columnCount; $j ++) {
-                    $row[$j] = $row[$j];
-
-                    if (isset($row[$j])) {
-                        $sqlScript .= '"' . $row[$j] . '"';
-                    } else {
-                        $sqlScript .= '"';
-                    } 
-                    if ($j < ($columnCount - 1)) {
-                        $sqlScript .= ',';
-                    }
+        while ($row = mysqli_fetch_row($result)) {
+            $values = array();
+            for ($j = 0; $j < $columnCount; $j++) {
+                if ($row[$j] === null) {
+                    $values[] = "NULL";
+                } else {
+                    $values[] = "'" . mysqli_real_escape_string($conn, $row[$j]) . "'";
                 }
-                $sqlScript .= ");\n";
             }
+            $sqlScript .= "INSERT INTO `$table` VALUES (" . implode(",", $values) . ");\n";
         }
         $sqlScript .= "\n";
     }
 
-    if(!empty($sqlScript))
-    {
+    $sqlScript .= "SET FOREIGN_KEY_CHECKS=1;\n";
 
-        $backup_file_name = $database_name . '_backup_' . time() . '.sql';
-        $fileHandler = fopen($backup_file_name, 'w+');
-        $number_of_lines = fwrite($fileHandler, $sqlScript);
-        fclose($fileHandler);
+    $backup_file_name = $database_name . '_backup_' . date('Y-m-d_H-i-s') . '.sql';
 
+    header('Content-Description: File Transfer');
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename="' . $backup_file_name . '"');
+    header('Content-Transfer-Encoding: binary');
+    header('Expires: 0');
+    header('Cache-Control: must-revalidate');
+    header('Pragma: public');
+    header('Content-Length: ' . strlen($sqlScript));
 
-        header('Content-Description: File Transfer');
-        header('Content-Type: application/octet-stream');
-        header('Content-Disposition: attachment; filename=' . basename($backup_file_name));
-        header('Content-Transfer-Encoding: binary');
-        header('Expires: 0');
-        header('Cache-Control: must-revalidate');
-        header('Pragma: public');
-        header('Content-Length; ' . filesize($backup_file_name));
-        ob_clean();
-        flush();
-        readfile($backup_file_name);
-        exec('rm' . $backup_file_name);
-
-    }
-?>
+    if (ob_get_length()) { ob_clean(); }
+    flush();
+    echo $sqlScript;
+    exit;
