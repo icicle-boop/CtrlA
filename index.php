@@ -1,5 +1,7 @@
 <?php
   require_once 'session.php';
+  $loginError = $_SESSION['login_error'] ?? '';
+  unset($_SESSION['login_error']);
 ?>
 
 <!DOCTYPE html>
@@ -44,7 +46,7 @@
         <a href="CtrlA-about.php">About Us</a>
     
         <!-- Cart button -->
-        <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+        <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
             <circle cx="8" cy="21" r="1" />
             <circle cx="19" cy="21" r="1" />
@@ -52,7 +54,7 @@
           </svg>
         </button>
         
-        <!-- Sign-up button -->
+      <!-- Sign-up button -->
       <?php 
         if (isset($_SESSION['user_id'])): ?>
         <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
@@ -69,6 +71,18 @@
       <?php endif; ?>
       </div>
     </div>
+
+    <!-- INCORRECT LOGIN -->
+    <div class="modal fade" tabindex="-1" id="login-error-modal" aria-hidden="true" data-login-error="<?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?>"> >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Incorrect Email or Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
     <!-- Sign-Up Modal -->
     <div class="modal fade" tabindex="-1" id="signin-modal">
@@ -202,6 +216,8 @@
     </div>
 
     <!--bootstrap js-->
+    <script src="login_err.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>
