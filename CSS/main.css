@@ -48,6 +48,15 @@ div {
     padding: 30px;
 }
 
+.success-message {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid var(--black);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
 img {
     -webkit-user-drag: none;
     vertical-align: baseline;
@@ -159,6 +168,14 @@ span {
 .m-text { 
     color: #C8102E; 
 }
+
+.header-items a.signup-btn {
+    width: 40px;                
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /*end for sign up popup*/
 
 .logo {
@@ -410,4 +427,22 @@ display: block;
 
 .newuser:hover {
     color: #AB3D4F;
+}
+
+/* FOR POPUP */
+#login-error-modal .modal-content,
+#login-error-modal .modal-title {
+    color: #C8102E;
+    font-size: 15px;
+    border-radius: 12px;
+    margin: 0;
+}
+
+#login-error-modal .modal-dialog {
+    margin-top: -35px;
+    max-width: 460px;
+}
+
+#login-error-modal .modal-header {
+    border-bottom: none;
 }

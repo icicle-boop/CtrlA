@@ -1,3 +1,16 @@
+<?php
+  require_once 'session.php';
+  require_once 'conn.php';
+  if (empty($_SESSION['admin'])) { 
+    header("Location: index.php"); 
+    exit; 
+  }
+
+$orderRows = mysqli_query($connection, "SELECT * FROM orders");
+$orderCount = mysqli_num_rows($orderRows);
+$cartRows = $connection->query("SELECT cart_item_id, user_id, quantity, order_date, total_amount FROM cart_items WHERE order_is_placed = 1");
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,28 +24,28 @@
 </head>
 <body>
   <div class="header">
-  <a href="index.html" style="text-decoration:none">
+  <a href="index.php" style="text-decoration:none">
   <div class="logo">
       <img src="Icons/ctrlA.svg" alt="Ctrl A Logo">
       <h1>Ctrl A</h1>
   </div>
   </a>
   <div class="header-items">
-  <a href="index.html">Home</a>
+  <a href="index.php">Home</a>
   <div class="dropdown">
-      <a href="index.html#collection">Collection ▾</a>
+      <a href="index.php#collection">Collection ▾</a>
       <div class="dropdown-content">
-      <a href="CtrlA-60ace.html">60% Ace</a>
-      <a href="CtrlA-65jack.html">65% Jack</a>
-      <a href="CtrlA-75knave.html">75% Knave</a>
-      <a href="CtrlA-80joker.html">80% Joker</a>
-      <a href="CtrlA-96queen.html">96% Queen</a>
-      <a href="CtrlA-100king.html">100% King</a>
+      <a href="CtrlA-60ace.php">60% Ace</a>
+      <a href="CtrlA-65jack.php">65% Jack</a>
+      <a href="CtrlA-75knave.php">75% Knave</a>
+      <a href="CtrlA-80joker.php">80% Joker</a>
+      <a href="CtrlA-96queen.php">96% Queen</a>
+      <a href="CtrlA-100king.php">100% King</a>
       </div>
   </div>
-  <a href="CtrlA-about.html">About Us</a>
+  <a href="CtrlA-about.php">About Us</a>
   
-  <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+  <button type="button" class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
       <circle cx="8" cy="21" r="1" />
       <circle cx="19" cy="21" r="1" />
@@ -90,6 +103,10 @@
 
       Keycaps Inventory
     </button>
+
+    <!--LOGOUT NANDITO BEH @VIT-->
+      <button type="button" onclick="window.location.href='logout.php';">Log out</button>
+      
   </nav></div>
   <div class="side-bottom">
     <img src="Icons/allsuits.svg" style="max-height:25px";> <br>
@@ -121,8 +138,8 @@
         </div>
         <div class="stat">
           <div class="stat-label">Orders</div>
-          <div class="stat-value">–</div>
-          <div class="stat-note">Connect order data to display</div>
+          <div class="stat-value"><?=htmlspecialchars($orderCount)?></div>
+          <div class="stat-note">Pending and Completed Orders</div>
         </div>
         <div class="stat">
           <div class="stat-label">Sales</div>
@@ -150,6 +167,30 @@
     </section>
     <section class="view" id="orders">
       <div class="heading"><div><div class="eyebrow">Sales management</div><h1>Orders</h1><p class="sub">Review customer purchases and fulfilment activity.</p></div></div>
+        <div class="panel">
+          <div class="panel-head">
+          <p>Previewing database contents.</p>
+          </div>
+        <div id="orders-table">
+          <?php if ($orderCount > 0): ?>
+              <table class="tbl">
+                <tr><th>Reference #</th><th>User ID</th><th>Date</th><th>Qty</th><th>Total</th></tr>
+                <?php while ($o = $orderRows->fetch_assoc()): ?>
+                  <tr>
+                    <td style="text-align:center">#<?= htmlspecialchars($o['order_id']) ?></td>
+                    <?php $cartDetails = $cartRows->fetch_assoc() ?>
+                    <td><?= htmlspecialchars($cartDetails['user_id']) ?></td>
+                    <td><?= htmlspecialchars($cartDetails['order_date']) ?></td>
+                    <td><?= htmlspecialchars($cartDetails['quantity']) ?></td>
+                    <td>₱<?= number_format($cartDetails['total_amount']) ?></td>              
+                  </tr>
+                <?php endwhile; ?>
+              </table>
+            <?php else: ?>
+              <p class="empty">There are no orders to display.</p>
+            <?php endif; ?>
+        </div>
+      </div>
     </section>
     <section class="view" id="inventory">
       <div class="heading"><div><div class="eyebrow">Stock control</div><h1>Cases Inventory</h1><p class="sub">Track available units for each keyboard case.</p></div></div>

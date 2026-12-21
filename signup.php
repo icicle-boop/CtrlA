@@ -16,7 +16,6 @@ if (isset($_POST['add'])) {
 
         if ($count > 0) {
             $_SESSION['register_error'] = 'Email is already registered!';
-            $_SESSION['active_form'] = 'register';
         }
         else {
             $insert = mysqli_query($connection,"INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
@@ -49,9 +48,11 @@ if (isset($_POST['login'])) {
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['name'] = $user['f_name'];
             $_SESSION['email'] = $user['email'];
+            $_SESSION['admin']   = (int) $user['admin'];
+            unset($_SESSION['login_error'], $_SESSION['active_form']);
 
             if ($user['admin']) {
-                header("Location: merchant-dashboard.html");
+                header("Location: merchant-dashboard.php");
                 exit;
             } else {
                 header("Location: user_profile.php");
@@ -62,7 +63,8 @@ if (isset($_POST['login'])) {
 
     $_SESSION['login_error'] = 'Incorrect email or password';
     $_SESSION['active_form'] = 'login';
-    echo 'wrong!';
+    
+    header("Location: index.php");
     exit;
 }
 

@@ -1,3 +1,7 @@
+<?php
+  require_once 'session.php';
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -37,7 +41,7 @@
     <a href="CtrlA-about.php">About Us</a>
     
     <!-- Cart button -->
-    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
         <circle cx="8" cy="21" r="1" />
         <circle cx="19" cy="21" r="1" />
@@ -46,11 +50,20 @@
     </button>
     
     <!-- Sign-up button -->
-    <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
-      <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
-        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-      </svg>
-    </button>
+      <?php 
+        if (isset($_SESSION['user_id'])): ?>
+        <a href="<?= !empty($_SESSION['admin']) ? 'merchant-dashboard.php' : 'user_profile.php' ?>" class="signup-btn" aria-label="My profile">
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+      <?php else: ?>
+        <button type="button" class="signup-btn" data-bs-toggle="modal" data-bs-target="#signin-modal" aria-label="Sign up">          
+          <svg fill="white" width="25" height="25" viewBox="0 0 16 16" aria-hidden="true">            
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </button>
+      <?php endif; ?>
     </div>
     </div>
 
@@ -74,7 +87,7 @@
                 <label for="floatingPassword">Password</label>
               </div>
               <button class="w-100 mb-2 btn btn-lg rounded-3 m-btn" name="login" type="submit">Log-in</button>
-              <small class="text-body-secondary">New User? </small><a href = "signup.html" class = "newuser">  Create Account</a>
+              <small class="text-body-secondary">New User? </small><a href = "sign-up.php" class = "newuser">  Create Account</a>
             </form>
           </div>
         </div>
@@ -91,9 +104,9 @@
       <div class="details">
         <h1>The Jack Series by Ctrl <span class="gradient">A</span></h1>
         <p>65% Keyboard | 68-key Keyboard | Compact Keyboard</p>
-        <h4 id="product-price">₱ 3,299</h4>
+        <h4 id="product-price">₱ 0</h4>
         <p>Keycaps Theme:</p>
-        <form action = "add_to_cart.php" method="post">
+        <form action = "add_to_cart.php" method="post" >
           <input type="hidden" name="case_id" value="65">
           <div class="button-options">
             <input type="radio" name="theme" id="heart" value="Heart" checked>
