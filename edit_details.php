@@ -13,8 +13,11 @@
         $province = $_POST['province'];
         $postcode = $_POST['postcode'];
         $sql = "INSERT INTO `address` (`user_id`, `recipient_name`, `phone`, `street`, `barangay`, `city`, `province`, `postal_code`) VALUES ('$uid', '$recipient_name', '$phone', '$street', '$barangay', '$city', '$province', '$postcode')";
+        
         mysqli_query($connection, $sql);
+        
         header("Location: cart.php");
+        exit;
     }
 ?>
 
