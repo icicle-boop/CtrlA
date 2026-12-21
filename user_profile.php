@@ -113,6 +113,7 @@ include('conn.php');
         </svg>
         Address
       </button>
+      
       <button type="button" onclick="window.location.href='logout.php';">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -221,13 +222,27 @@ include('conn.php');
           </div>
         </div>
       </section>
-
-          
-      </div>
+              
+      <div class="row">
+        <div class="col-md-8 offset-md-2">
+          <div class="card">
+            <div class="card-header bg">
+              <h1>Backup Database in PHP</h1>
+            </div>
+                <div class="card-body">
+              <a href="backup.php" class="btn btn-success"›Backup Database</a>
+                </div>
+            </div>
+          </div>
+        </div>
+                  
+    </div>
   </main>
 </div>
 
 <!--JS-->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/bootstrap/js/bootstrap.min.js"><script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"></script>
 <script src="JS/user_profile.js"></script>
 </body>
