@@ -44,7 +44,7 @@
                     </div>
 
                     <div class="su-field su-fl">
-                    <input class="su-input" id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="phone" placeholder=" " required pattern="[0-9+()\-\s]{7,}" aria-describedby="cb-phone-err" data-missing="Enter your phone number." data-bad="Enter a valid phone number.">
+                    <input class="su-input" id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="phone" placeholder=" " required value="" pattern="09[0-9]{2} ?[0-9]{3} ?[0-9]{4}" aria-describedby="cb-phone-err" data-missing="Enter your phone number." data-bad="Enter a valid phone number.">
                     <label for="cb-phone">Phone Number <span class="su-req" aria-hidden="true">*</span></label>
                     <p class="su-err" id="cb-phone-err"></p>
                     </div>

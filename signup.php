@@ -19,6 +19,10 @@ if (isset($_POST['add'])) {
         }
         else {
             $insert = mysqli_query($connection,"INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
+        
+        if (!preg_match('/^09[0-9]{9}$/', $phone)) {
+            $errors['phone'] = 'Enter a valid number.';
+        }
 
         if ($insert) {
             $_SESSION = [];
