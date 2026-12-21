@@ -218,8 +218,9 @@ p.calcu {
     padding: 1rem;
 }
 
-.paymethod p {
-    line-height: 1rem;
+input[type="radio"] {
+    color: var(--red);
+    accent-color: var(--red);
 }
 
 .pay-mtd-btn {
@@ -233,16 +234,10 @@ p.calcu {
     gap: 12px;
     cursor: pointer;
     text-align: left;
-    transition: background-color 0.15s ease;
 }
 
 .pay-mtd-btn:active {
     font-weight: bold;
-}
-
-.pay-mtd-btn.selected .method-btn {
-    opacity: 1;
-    transform: scale(1);
 }
 
 .method-name {
@@ -314,4 +309,21 @@ td {
   text-align: center; 
   padding: 30px 0; 
   color: var(--muted, #6b6b6b) !important; 
+}
+
+
+.edit-details {
+    margin-bottom: 0.5em;
+    font-size: 0.7em;
+    border: none;
+    background-color: #FFFF;
+    color: #C8102E;
+}
+
+a:hover {
+    color: var(--dkred);
+    svg[stroke] {
+        stroke: var(--dkred);
+    }
+    cursor: pointer;
 }

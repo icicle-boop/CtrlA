@@ -17,18 +17,30 @@ $orderRows = mysqli_num_rows($orderResult);
 
 $amount = 0;
 
+//selecting user_accounts
+$userQuery = "SELECT * FROM user_account WHERE user_id = '$uid'";
+$user = mysqli_query($connection, $userQuery)->fetch_assoc();
+
+//selecting address
+$addressQuery = "SELECT * FROM address WHERE user_id = '$uid'";
+$addressTable = mysqli_query($connection, $addressQuery)->fetch_assoc();
+$addressRows = mysqli_num_rows(mysqli_query($connection, $addressQuery));
+
+if($addressRows<1) {
+  $name = htmlspecialchars($user['f_name']) . ' ' . htmlspecialchars($user['l_name']);
+  $num = htmlspecialchars($user['phone']);
+  $addressLine1 = "Address";
+  $addressLine2 = " - ";
+}else{
+  $name = htmlspecialchars($addressTable['recipient_name']);
+  $num = htmlspecialchars($addressTable['phone']);
+  $addressLine1 = htmlspecialchars($addressTable['street']);
+  $addressLine2 = htmlspecialchars($addressTable['barangay']) . ', ' . htmlspecialchars($addressTable['city']) . ', ' . htmlspecialchars($addressTable['province']) . ', ' . htmlspecialchars($addressTable['postal_code']);
+}
+
 while ($h = $orderResult2->fetch_assoc()): 
   $amount += $h['total_amount'];
 endwhile;
-
-if(isset($_POST['place_order'])) {
-    $updateQuery = "UPDATE cart_items SET order_is_placed = 1 WHERE user_id = '$uid' AND order_is_placed = 0";
-    $addToOrders = "INSERT INTO orders (cart_item_id, user_id) SELECT cart_item_id, user_id FROM cart_items WHERE user_id = '$uid' AND order_is_placed = 1";
-    mysqli_query($connection, $updateQuery);
-    mysqli_query($connection, $addToOrders);  
-    header("Location: user_profile.php");
-    exit;
-}
 
 ?>
 
@@ -74,7 +86,7 @@ if(isset($_POST['place_order'])) {
     <a href="CtrlA-about.php">About Us</a>
     
     <!-- Cart button -->
-    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.html';">
+    <button type="button" class="signup-btn" aria-label="Cart" onclick="window.location.href='cart.php';">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Shopping Cart">
         <circle cx="8" cy="21" r="1" />
         <circle cx="19" cy="21" r="1" />
@@ -160,7 +172,7 @@ if(isset($_POST['place_order'])) {
         <h1>Order Summary</h1>
         <div class="contact">
           <h3>Contact</h3>
-          <a style="margin-bottom:0.5em; font-size: 0.7em" href="">
+          <a class ="edit-details" id="edit-details" href="edit_details.php">
             <svg style="height:1em" viewBox="0 0 64 64" fill="none" stroke="#C8102E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 8h26l10 10v38a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#FFF"/>
               <polyline points="40 8 40 18 50 18"/>
@@ -173,9 +185,9 @@ if(isset($_POST['place_order'])) {
           </a>
         </div>
         <div class="block">
-          <span id="name">Name</span> <span id="phonenum">(+63) 999 999 9999</span><br>
-          <span id="address">Address</span><br>
-          <span id="address">Barangay, City, Province, Postal Code</span><br>
+          <span id="name"><?= $name ?></span> <span id="phonenum"><?= $num?></span><br>
+          <span id="address"><?=$addressLine1?></span><br>
+          <span id="address"><?=$addressLine2?></span><br>
         </div>
         <h3>Payment Details</h3>
         <div class="calcu">
@@ -191,79 +203,83 @@ if(isset($_POST['place_order'])) {
           <div>Total Payment</div>
           <div>₱<?= number_format($amount, 2) ?></div>
         </div>
-        <div class="paymethod">
-          <h3>Payment Method</h3>
-          <!--Cash on Delivery-->
-          <button class="pay-mtd-btn" type="radio" checked>
-            <span class="method-name">
-              <span class="method-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="6" width="20" height="12" rx="2" />
-                  <path d="M5 9h.01" />
-                  <path d="M19 15h.01" />
-                  <path d="M10.5 15.5v-7h2.5a2 2 0 0 1 0 4h-2.5" />
-                  <path d="M9.5 10h4.5" />
-                  <path d="M9.5 11.5h4.5" />
-                </svg>
-              </span>
-              <span class="method-label">Cash on Delivery</span>
-            </span>
-            <span class="method-btn">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="45" fill="#C8102E" />
-                <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#FFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <!--e-Wallet-->
-          <button class="pay-mtd-btn" type="radio" check>
-            <span class="method-name">
-              <span class="method-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="E-wallet">
-                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
-                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
-                  <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
-                </svg>
-              </span>
-              <span class="method-label">Payment Center / e-Wallet</span>
-            </span>
-            <span class="method-btn">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="45" fill="#C8102E" />
-                <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#FFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <!--Online Banking-->
-          <button class="pay-mtd-btn" type="radio" check>
-            <span class="method-name">
-              <span class="method-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="3 9 12 3 21 9 3 9" />
-                  <line x1="2" y1="9" x2="22" y2="9" />
-                  <line x1="6" y1="9" x2="6" y2="18" />
-                  <line x1="10" y1="9" x2="10" y2="18" />
-                  <line x1="14" y1="9" x2="14" y2="18" />
-                  <line x1="18" y1="9" x2="18" y2="18" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                  <line x1="2" y1="21" x2="22" y2="21" />
-                </svg>
-              </span>
-              <span class="method-label">Online Banking</span>
-            </span>
-            <span class="method-btn">
-              <svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="45" fill="#C8102E" />
-                <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#FFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-        </div>
-        <div align="right" style="padding:0">
-         <form method="post" action="">
-          <button type="submit" name="place_order" class="placeorder">Place order</button>
-         </form>       
-        </div>
+        <form method="POST" action="place_order.php">
+            <input type="hidden" name="amount" value="<?= $amount ?>">
+          <div class="paymethod">
+            <h3>Payment Method</h3>
+            <!--Cash on Delivery-->
+              <input name="payment" value="cash on delivery" type="radio" id="cash on delivery" checked>
+              <label for="cash on delivery" class="pay-mtd-btn">  
+                <span class="method-name">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2" />
+                      <path d="M5 9h.01" />
+                      <path d="M19 15h.01" />
+                      <path d="M10.5 15.5v-7h2.5a2 2 0 0 1 0 4h-2.5" />
+                      <path d="M9.5 10h4.5" />
+                      <path d="M9.5 11.5h4.5" />
+                    </svg>
+                  </span>
+                  <span class="method-label">Cash on Delivery</span>
+                </span>
+                <span class="method-btn">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#C8102E" />
+                    <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#FFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </label>
+              <!--e-Wallet-->
+              <input name="payment" value="e-wallet" type="radio" id="e-wallet">
+              <label for="e-wallet" class="pay-mtd-btn">
+                <span class="method-name">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="E-wallet">
+                      <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                      <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+                    </svg>
+                  </span>
+                  <span class="method-label">Payment Center / e-Wallet</span>
+                </span>
+                <span class="method-btn">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#C8102E" />
+                    <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#FFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </label>
+              <!--Online Banking-->
+              <input name="payment" value="online banking" type="radio" id="online banking">
+              <label for="online banking" class="pay-mtd-btn">
+                <span class="method-name">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke=var(--red) stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="3 9 12 3 21 9 3 9" />
+                      <line x1="2" y1="9" x2="22" y2="9" />
+                      <line x1="6" y1="9" x2="6" y2="18" />
+                      <line x1="10" y1="9" x2="10" y2="18" />
+                      <line x1="14" y1="9" x2="14" y2="18" />
+                      <line x1="18" y1="9" x2="18" y2="18" />
+                      <line x1="3" y1="18" x2="21" y2="18" />
+                      <line x1="2" y1="21" x2="22" y2="21" />
+                    </svg>
+                  </span>
+                  <span class="method-label">Online Banking</span>
+                </span>
+                <span class="method-btn">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#C8102E" />
+                    <path d="M 30 52 L 44 66 L 72 36" fill="none" stroke="#FFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </label>
+          </div>
+          <div align="right" style="padding:0">
+            <button type="submit" name="place_order" class="placeorder">Place order</button> 
+          </div>
+        </form>
       </div>
     </div>
 

@@ -178,7 +178,7 @@ include('conn.php');
           <div class="card-body">
             <?php if ($orderRows->num_rows > 0): ?>
               <table class="tbl">
-                <tr><th>Order #</th><th>Date</th><th>Qty</th><th>Total</th><th>Status</th></tr>
+                <tr><th>Reference #</th><th>Date</th><th>Qty</th><th>Total</th><th>Status</th></tr>
                 <?php while ($o = $orderRows->fetch_assoc()): ?>
                   <tr>
                     <td>#<?= htmlspecialchars($o['order_id']) ?></td>
