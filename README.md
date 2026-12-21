@@ -46,7 +46,7 @@ The database is called if0_43610801_ctrl_a on the local setup (XAMPP). Its table
 - Passwords are stored as hash, which looks like a long string starting with 2y.
 
 ## Access Information
-Local copy: XAMPP
-Online copy: InfinityFree
+- Local copy: XAMPP
+- Online copy: InfinityFree
 
 
