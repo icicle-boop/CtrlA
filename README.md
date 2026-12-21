@@ -5,7 +5,7 @@ where customers can create an account, log in, manage their profile, browse a ke
 manage their delivery addresses. A separate admin account is directed to a merchant dashboard, where they will be able to see 
 and manage the products catalogue, their availability and inventory, and the orders and sales made. The store has six keyboard sizes
 (60% Ace, 65% Jack, 75% Knave, 80% Joker, 96% Queen, and 100% King), and the database is designed to record which cases, keycaps,
-and switches the user added to their cart. Once a customer places their order, it will automatically reflect in the user profile.
+and switches the user added to their cart. Once a customer places their order, it will automatically reflect in the user profile. Admins also have the privilege of adding to cart and ordering products.
 
 ## Description of the data and file structure
 The project has two parts: the files that makes up the website, and the MySQL database that stores the users data. This site is written 
