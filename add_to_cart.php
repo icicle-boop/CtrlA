@@ -35,12 +35,10 @@ if (isset($_POST['add'])) {
 
         $SQL = "insert into `cart_items` (`user_id`, `case_id`, `keycaps_id`, `switch_type`, `quantity`, `order_date`, `total_amount`) values ('$uid', '$case_id', '$keycap_id', '$switch', '$quantity', NOW(), '$amount');";
 
-        if (mysqli_query($connection, $SQL)) {
-            //echo 'Item succesfully added to cart!';
-            header("Location: index.php");
-            $_SESSION['success_message'] = 'Item added to cart!';
-            exit;
-        }
+        mysqli_query($connection, $SQL);
+        $_SESSION['order_success'] = 'Item added to cart successfully!';
+        header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? 'index.php'));
+        exit;
     }
 
 if (isset($_POST['order'])) {

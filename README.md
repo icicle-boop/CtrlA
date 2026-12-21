@@ -48,4 +48,6 @@ The database is called if0_43610801_ctrl_a on the local setup (XAMPP). Its table
 - Local copy: XAMPP through localhost
 - Online copy: InfinityFree (proper deployment to follow) via https://cmsc-127-ctrl-a.xo.je/index.php
 
+### Backup and Recovery
+- backup.php: this is set to download the current data in the local database onto the local computer. Note: for online copy, it needs to be sqlXXX.infinityfree.com as host and the if0_... user and password.
 

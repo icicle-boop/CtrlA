@@ -580,3 +580,22 @@ input:checked + .slider .label-off {
 .newuser:hover {
     color: #AB3D4F;
 }
+
+/* Add to Cart Popup Message */
+#order-success-modal .modal-content,
+#order-success-modal .modal-title {
+    color: #247344;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 12px;
+    margin: 0;
+}
+
+#order-success-modal .modal-dialog {
+    margin-top: -35px;
+    max-width: 460px;
+}
+
+#order-success-modal .modal-header {
+    border-bottom: none;
+}
