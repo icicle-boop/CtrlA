@@ -26,7 +26,7 @@ in PHP, HTML, CSS, and JavaScript, and uses MySQL (MariaDB) for storing data.
 - add_to_cart.php: handles the data from the products page and sends it to the cart_items table in the database.
 - edit_details.php: accessed from cart.php. This page allows users to add address details and stores it in the database.
 - place_order.php: handles the data from the cart page and places the finalized orders along with their payment and address details in the appropriate tables in the database.
-- JS and CSS
+- The site also utilizes multiple JS and CSS files to facilitate user interaction and website design.
 
 ### MySQL database
 The database is called if0_43610801_ctrl_a on the local setup (XAMPP). Its tables relate to each other as follows:
