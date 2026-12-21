@@ -152,6 +152,7 @@
                 <input type="hidden" name="quantity" value="1" id="quantity">
             </div>
             <button type="submit" name="add" value="96" class="addcart">Add to cart</button>
+            <?php include 'order-success-modal.php' ?>
             <button type="submit" name="order" value="96" class="placeorder">Buy now</button>
           </div>
         </form>
@@ -246,5 +247,6 @@
     <!--js-->
     <script src="JS/pages.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/order_success.js"></script>
   </body>
 </html>
