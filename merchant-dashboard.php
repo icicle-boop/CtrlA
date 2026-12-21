@@ -104,7 +104,7 @@ $cartRows = $connection->query("SELECT cart_item_id, user_id, quantity, order_da
       Keycaps Inventory
     </button>
 
-    <button type="button" onclick="window.location.href='recovery.php';">
+    <button type="button" onclick="window.location.href='backup.php';">
       <svg width="30" height="20" viewBox="0 0 80 51" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <path d="M26 16.381C26 7.4134 31.3587 4 39.3234 4C47.2882 4 54 8.03245 54 17" stroke-linecap="round"/>
         <path d="M44.849 18.9727C45.1247 18.9732 45.349 19.1969 45.349 19.4727V31.0967H50.8949C51.1026 31.0972 51.2894 31.2256 51.3627 31.42C51.4357 31.6145 51.3801 31.8346 51.224 31.9717L39.9965 41.8223C39.8081 41.9874 39.5259 41.9871 39.3373 41.8223L28.1088 31.9717C27.9529 31.8345 27.8981 31.6144 27.9711 31.42C28.0445 31.2254 28.231 31.0969 28.4389 31.0967H33.9848V19.4727C33.9848 19.1967 34.2089 18.9729 34.4848 18.9727H34.9994L34.9985 19.0577L34.9828 19.0586L34.9887 19.9727H34.9848V31.5967C34.9843 31.8722 34.7602 32.0963 34.4848 32.0967H29.767L39.6664 40.7813L49.5668 32.0967H44.849C44.5734 32.0965 44.3495 31.8723 44.349 31.5967V19.9727H44.3373L44.3305 18.9952H44.3002L44.3012 18.9727H44.849Z"/>

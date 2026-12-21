@@ -221,21 +221,7 @@ include('conn.php');
             <?php endif; ?>
           </div>
         </div>
-      </section>
-              
-      <div class="row">
-        <div class="col-md-8 offset-md-2">
-          <div class="card">
-            <div class="card-header bg">
-              <h1>Backup Database in PHP</h1>
-            </div>
-                <div class="card-body">
-              <a href="backup.php" class="btn btn-success"›Backup Database</a>
-                </div>
-            </div>
-          </div>
-        </div>
-                  
+      </section>  
     </div>
   </main>
 </div>
