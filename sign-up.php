@@ -1,4 +1,14 @@
-<?php session_start(); ?>
+<?php
+session_start();
+$register_error = $_SESSION['register_error'] ?? '';
+$saved_inputs = $_SESSION['saved_inputs'] ?? [];
+unset($_SESSION['register_error'], $_SESSION['saved_inputs']);
+
+function saved_inputs(array $saved_inputs, string $key) : string {
+    return htmlspecialchars($saved_inputs[$key] ?? '');
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,31 +37,25 @@
                 <p class="su-note"><span class="su-req" aria-hidden="true">*</span> Required field</p>
                 <div class="su-row">
                     <div class="su-field su-fl">
-                        <input class="su-input" id="cb-first" name="f_name" type="text" autocomplete="f_name-name" placeholder=" " required aria-describedby="cb-first-err" data-missing="Enter your first name.">
+                        <input class="su-input" id="cb-first" name="f_name" type="text" autocomplete="f_name-name" placeholder=" " required value="<?= saved_inputs($saved_inputs, 'f_name') ?>" required aria-describedby="cb-first-err" data-missing="Enter your first name.">
                         <label for="cb-first">First Name <span class="su-req" aria-hidden="true">*</span></label>
                         <p class="su-err" id="cb-first-err"></p>
                     </div>
                     <div class="su-field su-fl">
-                        <input class="su-input" id="cb-last" name="l_name" type="text" autocomplete="l_name" placeholder=" " required aria-describedby="cb-last-err" data-missing="Enter your last name.">
+                        <input class="su-input" id="cb-last" name="l_name" type="text" autocomplete="l_name" placeholder=" " required value="<?= saved_inputs($saved_inputs, 'l_name') ?>" required aria-describedby="cb-last-err" data-missing="Enter your last name.">
                         <label for="cb-last">Last Name <span class="su-req" aria-hidden="true">*</span></label>
                         <p class="su-err" id="cb-last-err"></p>
                     </div>
                     </div>
 
                     <div class="su-field su-fl">
-                    <input class="su-input" id="cb-email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="cb-email-err" data-missing="Enter your e-mail address." data-bad="Enter an e-mail address like sam@example.com.">
-                    <label for="cb-email">E-mail <span class="su-req" aria-hidden="true">*</span></label>
-                    <p class="su-err" id="cb-email-err">
-                        <?= isset($_SESSION['register_error']) ? htmlspecialchars($_SESSION['register_error']) : '' ?>
-                    </p>
-                   
-                    <?php unset($_SESSION['register_error']); ?>
-                  
-                
+                        <input class="su-input<?= $register_error ? ' is-invalid' : '' ?>" id="cb-email" name="email" type="email" autocomplete="email" placeholder=" " required value="<?= saved_inputs($saved_inputs, 'email') ?>" required aria-describedby="cb-email-err" data-missing="Enter your e-mail address." data-bad="Enter an e-mail address like sam@example.com.">
+                        <label for="cb-email">E-mail <span class="su-req" aria-hidden="true">*</span></label>
+                        <p class="su-err" id="cb-email-err"><?= htmlspecialchars($register_error) ?></p>
                     </div>
 
                     <div class="su-field su-fl">
-                    <input class="su-input" id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="phone" placeholder=" " required value="" pattern="09[0-9]{2} ?[0-9]{3} ?[0-9]{4}" aria-describedby="cb-phone-err" data-missing="Enter your phone number." data-bad="Enter a valid phone number.">
+                    <input class="su-input" id="cb-phone" name="phone" type="tel" inputmode="tel" autocomplete="phone" placeholder=" " required value="<?= saved_inputs($saved_inputs, 'phone') ?>" pattern="09[0-9]{2} ?[0-9]{3} ?[0-9]{4}" aria-describedby="cb-phone-err" data-missing="Enter your phone number." data-bad="Enter a valid phone number.">
                     <label for="cb-phone">Phone Number <span class="su-req" aria-hidden="true">*</span></label>
                     <p class="su-err" id="cb-phone-err"></p>
                     </div>

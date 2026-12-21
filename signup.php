@@ -9,13 +9,15 @@ if (isset($_POST['add'])) {
         $email    = $_POST['email'];
         $phone    = $_POST['phone'];
         $password = password_hash($_POST['password_reg'], PASSWORD_DEFAULT);
+
+        $_SESSION['saved_inputs'] = compact('f_name', 'l_name', 'email', 'phone');
         
         $checkEmail = "SELECT * from user_account where email = '$email'";
         $result = $connection->query($checkEmail);
         $count = mysqli_num_rows($result);
 
         if ($count > 0) {
-            $_SESSION['register_error'] = 'Email is already taken!';
+            $_SESSION['register_error'] = 'Email is already registered!';
             header("Location: sign-up.php");
             exit;
         }
