@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +15,7 @@
             <form class="su su--red" action="signup.php" method="post" data-signup aria-labelledby="cb-title">
             <div class="su-brand">
                 <div><span class="su-mark"><img src="Icons/person.svg" height="18px"></span>CtrlA</div>
-                <div class="cancel"><a href="index.html">
+                <div class="cancel"><a href="index.php">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 14 4 9l5-5"/>
                         <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
@@ -40,7 +41,13 @@
                     <div class="su-field su-fl">
                     <input class="su-input" id="cb-email" name="email" type="email" autocomplete="email" placeholder=" " required aria-describedby="cb-email-err" data-missing="Enter your e-mail address." data-bad="Enter an e-mail address like sam@example.com.">
                     <label for="cb-email">E-mail <span class="su-req" aria-hidden="true">*</span></label>
-                    <p class="su-err" id="cb-email-err"></p>
+                    <p class="su-err" id="cb-email-err">
+                        <?= isset($_SESSION['register_error']) ? htmlspecialchars($_SESSION['register_error']) : '' ?>
+                    </p>
+                   
+                    <?php unset($_SESSION['register_error']); ?>
+                  
+                
                     </div>
 
                     <div class="su-field su-fl">

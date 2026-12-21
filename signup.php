@@ -15,7 +15,9 @@ if (isset($_POST['add'])) {
         $count = mysqli_num_rows($result);
 
         if ($count > 0) {
-            $_SESSION['register_error'] = 'Email is already registered!';
+            $_SESSION['register_error'] = 'Email is already taken!';
+            header("Location: sign-up.php");
+            exit;
         }
         else {
             $insert = mysqli_query($connection,"INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
