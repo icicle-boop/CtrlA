@@ -17,6 +17,7 @@ if(isset($_POST['place_order'])) {
     }else{
       $status = "paid";
     }
+    //Get amount from database
     $amount = $_POST['amount'];
     $orders = $order->fetch_assoc();
     $orderId = $orders['order_id'];
