@@ -5,7 +5,7 @@ where customers can create an account, log in, manage their profile, browse a ke
 manage their delivery addresses. A separate admin account is directed to a merchant dashboard, where they will be able to see 
 and manage the products catalogue, their availability and inventory, and the orders and sales made. The store has six keyboard sizes
 (60% Ace, 65% Jack, 75% Knave, 80% Joker, 96% Queen, and 100% King), and the database is designed to record which cases, keycaps,
-and switches the user added to their cart. Once a customer places their order, it will automatically reflect in the user profile.
+and switches the user added to their cart. Once a customer places their order, it will automatically reflect in the user profile. Admins also have the privilege of adding to cart and ordering products.
 
 ## Description of the data and file structure
 The project has two parts: the files that makes up the website, and the MySQL database that stores the users data. This site is written 
@@ -26,7 +26,7 @@ in PHP, HTML, CSS, and JavaScript, and uses MySQL (MariaDB) for storing data.
 - add_to_cart.php: handles the data from the products page and sends it to the cart_items table in the database.
 - edit_details.php: accessed from cart.php. This page allows users to add address details and stores it in the database.
 - place_order.php: handles the data from the cart page and places the finalized orders along with their payment and address details in the appropriate tables in the database.
-- JS and CSS
+- The site also utilizes multiple JS and CSS files to facilitate user interaction and website design.
 
 ### MySQL database
 The database is called if0_43610801_ctrl_a on the local setup (XAMPP). Its tables relate to each other as follows:
