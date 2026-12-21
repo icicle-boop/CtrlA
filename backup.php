@@ -61,4 +61,6 @@
     if (ob_get_length()) { ob_clean(); }
     flush();
     echo $sqlScript;
+
+    header("Location: merchant-dashboard.php");
     exit;
