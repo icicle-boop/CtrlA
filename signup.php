@@ -9,6 +9,8 @@ if (isset($_POST['add'])) {
         $email    = $_POST['email'];
         $phone    = $_POST['phone'];
         $password = password_hash($_POST['password_reg'], PASSWORD_DEFAULT);
+
+        $_SESSION['saved_inputs'] = compact('f_name', 'l_name', 'email', 'phone');
         
         $checkEmail = "SELECT * from user_account where email = '$email'";
         $result = $connection->query($checkEmail);
@@ -16,9 +18,15 @@ if (isset($_POST['add'])) {
 
         if ($count > 0) {
             $_SESSION['register_error'] = 'Email is already registered!';
+            header("Location: sign-up.php");
+            exit;
         }
         else {
             $insert = mysqli_query($connection,"INSERT INTO `user_account` (`f_name`, `l_name`, `email`, `phone`, `password_hash`, `create_date`) VALUES ('$f_name', '$l_name', '$email', '$phone', '$password', NOW())");
+        
+        if (!preg_match('/^09[0-9]{9}$/', $phone)) {
+            $errors['phone'] = 'Enter a valid number.';
+        }
 
         if ($insert) {
             $_SESSION = [];
