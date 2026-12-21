@@ -191,7 +191,7 @@ endwhile;
         </div>
         <h3>Payment Details</h3>
         <div class="calcu">
-          <div>Subtotal (<?= $orderRows ?> items)</div>
+          <div>Subtotal (<?= $orderRows ?> item/s)</div>
           <div>₱<?= number_format($amount, 2)?></div>
         </div>
         <div class="calcu">
