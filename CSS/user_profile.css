@@ -308,7 +308,7 @@ button {
     gap: 5px;
 }
 
-.nav button {
+.nav button, .side-bottom button {
     font-weight: bold;
     border: 0;
     background: transparent;
@@ -342,10 +342,13 @@ button {
 
 .side-bottom {
     margin-top: auto;
-    border-top: 2px solid var(--black);
     padding: 8px 10px 0;
     color: var(--black);
     font-size: 12px;
+}
+
+.side-bottom-hr {
+    border-top: 2px solid var(--black);
 }
 
 .side-bottom img {
