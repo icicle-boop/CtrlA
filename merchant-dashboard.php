@@ -8,7 +8,7 @@
 
 $orderRows = mysqli_query($connection, "SELECT * FROM orders");
 $orderCount = mysqli_num_rows($orderRows);
-$cartRows = $connection->query("SELECT cart_item_id, user_id, quantity, order_date, total_amount FROM cart_items WHERE order_is_placed = 1");
+$cartRows = $connection->query("SELECT * FROM cart_items WHERE order_is_placed = 1");
 ?>
 
 <!DOCTYPE html>
@@ -192,15 +192,23 @@ $cartRows = $connection->query("SELECT cart_item_id, user_id, quantity, order_da
         <div id="orders-table">
           <?php if ($orderCount > 0): ?>
               <table class="tbl">
-                <tr><th>Reference #</th><th>User ID</th><th>Date</th><th>Qty</th><th>Total</th></tr>
+                <tr><th>Reference #</th><th>User ID</th><th>CASE</th><th>KEYCAPS</th><th>SWITCH</th><th>Date</th><th>Qty</th><th>Total</th><th>SHIPPED?</th></tr>
                 <?php while ($o = $orderRows->fetch_assoc()): ?>
                   <tr>
                     <td style="text-align:center">#<?= htmlspecialchars($o['order_id']) ?></td>
                     <?php $cartDetails = $cartRows->fetch_assoc() ?>
                     <td><?= htmlspecialchars($cartDetails['user_id']) ?></td>
+                    <td><?= htmlspecialchars($cartDetails['case_id']) ?>%</td>
+                    <td><?= htmlspecialchars($cartDetails['keycaps_id']) ?></td>
+                    <td><?= htmlspecialchars($cartDetails['switch_type']) ?></td>
                     <td><?= htmlspecialchars($cartDetails['order_date']) ?></td>
                     <td><?= htmlspecialchars($cartDetails['quantity']) ?></td>
-                    <td>₱<?= number_format($cartDetails['total_amount']) ?></td>              
+                    <td>₱<?= number_format($cartDetails['total_amount']) ?></td>  
+                    <td style="text-align:center">
+                      <form method="post" action="update_shipped_status.php">
+                        <input type="checkbox" name="shipped">
+                      </form>
+                    </td>            
                   </tr>
                 <?php endwhile; ?>
               </table>
