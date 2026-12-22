@@ -310,6 +310,10 @@ button {
     margin: 8px 0;
 }
 
+.button-options input{
+    display: none;
+}
+
 .button-options label {
     display: inline-block;
     background-color: lightgray;
