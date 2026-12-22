@@ -19,6 +19,11 @@
     color: inherit; 
 }
 
+.btn:hover {
+    background-color:#C8102E;
+    border-color:#C8102E;
+}
+
 .m-btn { 
     background-color: #C8102E; 
     border-color: #C8102E; 

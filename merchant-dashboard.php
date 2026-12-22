@@ -206,9 +206,9 @@ $cartRows = $connection->query("SELECT * FROM cart_items WHERE order_is_placed =
                     <td>₱<?= number_format($cartDetails['total_amount']) ?></td>  
                     <td style="text-align:center">
                       <form method="post" action="update_shipped_status.php">
-                        <input type="checkbox" name="shipped">
+                        <input type="checkbox" name="shipped" onchange="this.form.submit()" value="<?= $o['order_id']?>" <?= $o['is_shipped?']!=1 ? "" : "checked"?>>
                       </form>
-                    </td>            
+                    </td>           
                   </tr>
                 <?php endwhile; ?>
               </table>

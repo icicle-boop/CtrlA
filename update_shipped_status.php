@@ -1,14 +1,19 @@
 <?php 
 
-include(conn.php);
+include('conn.php');
 include('session.php');
 
-$checkboxStatus = $_POST['shipped'];
+$orderId = $_POST['shipped'];
 
 $orderRows = mysqli_query($connection, "SELECT * FROM orders")->fetch_assoc();
 
-if(isset($_POST['shipped'])) {
-
+if(isset($orderId)) {
+    mysqli_query($connection, "UPDATE `orders` SET `is_shipped?` = 1 WHERE `order_id` = '$orderId';");
+    header("Location: merchant-dashboard.php");
+    exit;
+}else if(!isset($orderId)){
+    mysqli_query($connection, "UPDATE `orders` SET `is_shipped?` = 0 WHERE `order_id` = '$orderId';");
+    header("Location: merchant-dashboard.php");
 }
 
 ?>
