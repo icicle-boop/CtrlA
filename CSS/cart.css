@@ -4,6 +4,10 @@
     --dkred: #6B0919;
 }
 
+.remove:hover svg path{
+    stroke:#6B0919;
+}
+
 /* Sign-up Popup */
 #signin-modal,
 #signin-modal .modal-dialog,
@@ -19,10 +23,6 @@
     color: inherit; 
 }
 
-.btn:hover {
-    background-color:#C8102E;
-    border-color:#C8102E;
-}
 
 .m-btn { 
     background-color: #C8102E; 
